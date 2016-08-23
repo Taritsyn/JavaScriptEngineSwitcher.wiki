@@ -1,10 +1,10 @@
-In order to install the packages of JavaScript Engine Switcher version 2.X you need to upgrade the  NuGet Package Manager to version 2.8.6 or higher.
+In order to install the packages of the JavaScript Engine Switcher version 2.X you need to upgrade the  NuGet Package Manager to version 2.8.6 or higher.
 
 ## Breaking changes
 
-The main breaking change of JavaScript Engine Switcher version 2.X was refusal from the usage `Web.config` and `App.config` files for configuring of the core and other modules. Now during configuration instead of the declarative approach (using the configuration file) is used in the imperative approach (using the program code).
+The main breaking change of the JavaScript Engine Switcher version 2.X was refusal from the usage `Web.config` and `App.config` files for configuring of the core and other modules. Now during configuration instead of the declarative approach (using the configuration file) is used in the imperative approach (using the program code).
 
-Therefore, when upgrading JavaScript Engine Switcher to version 2.X always need to do 2 things:
+Therefore, when upgrading the JavaScript Engine Switcher to version 2.X always need to do 2 things:
 
  1. Uninstall a [JavaScriptEngineSwitcher.ConfigurationIntelliSense](http://nuget.org/packages/JavaScriptEngineSwitcher.ConfigurationIntelliSense/) package, because it has become useless.
  2. After upgrade of old packages, you must remove the `jsEngineSwitcher` configuration section group and its declaration from the `Web.config` and `App.config` files:
@@ -60,7 +60,7 @@ The rejection of the declarative approach was due to the following reasons:
 1. Microsoft for several years, uses an imperative approach for configuration of individual parts of ASP.NET (for example, Web API or [Web Optimization Framework](http://aspnetoptimization.codeplex.com/)).
 2. ASP.NET Core has only limited support of `Web.config` files (mainly for integration with IIS).
 
-Now for registration of JS engine uses the following properties of <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> class:
+Now for registration of JS engines uses the following properties of <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> class:
 
 <table border="1">
 	<thead>
@@ -91,9 +91,9 @@ Now for registration of JS engine uses the following properties of <code title="
 	</tbody>
 </table>
 
-The table shows, that `EngineFactories` property is empty by default, i.e. is not registered any JS engine. In version 1.X JS engines were registered automatically during installation of corresponding NuGet packages. In version 2.X registration of JS engines you need to make manually.
+The table shows, that the `EngineFactories` property is empty by default, i.e. is not registered any JS engine. In version 1.X JS engines were registered automatically during installation of corresponding NuGet packages (by using transformations of configuration files). In version 2.X registration of JS engines you need to make manually.
 
-Registration of JS engines should be done only once, and before to call of `CreateEngine` and `CreateDefaultEngine` methods of <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> class. In general, configuration of  JavaScript Engine Switcher is as follows:
+Registration of JS engines should be done only once, and before to call of the `CreateEngine` and `CreateDefaultEngine` methods of <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> class. In general, configuration of the JavaScript Engine Switcher is as follows:
 
 ```csharp
 JsEngineSwitcher engineSwitcher = JsEngineSwitcher.Instance;
@@ -129,13 +129,13 @@ engineSwitcher.EngineFactories
 engineSwitcher.DefaultEngineName = ChakraCoreJsEngine.EngineName;
 ```
 
-Next, consider examples of JavaScript Engine Switcher configuration in ASP.NET applications.
+Next, consider examples of the JavaScript Engine Switcher configuration in ASP.NET applications.
 
 ### ASP.NET 4.X
 
-Configuring of  JavaScript Engine Switcher in many ways resembles configuration of the [Microsoft ASP.NET Web Optimization Framework](http://aspnetoptimization.codeplex.com/).
+Configuring of the JavaScript Engine Switcher in many ways resembles configuration of the [Microsoft ASP.NET Web Optimization Framework](http://aspnetoptimization.codeplex.com/).
 
-In ASP.NET MVC and Web Forms applications configuring of JavaScript Engine Switcher maked in `App_Start/JsEngineSwitcherConfig.cs` file:
+In ASP.NET MVC and Web Forms applications configuring of the JavaScript Engine Switcher maked in `App_Start/JsEngineSwitcherConfig.cs` file:
 
 ```csharp
 using JavaScriptEngineSwitcher.ChakraCore;
@@ -230,7 +230,7 @@ In ASP.NET Web Pages sites instead of the `App_Start/JsEngineSwitcherConfig.cs` 
 
 ### ASP.NET Core 1.X
 
-In ASP.NET Core 1.X applications configuring of JavaScript Engine Switcher maked in `Startup.cs`:
+In ASP.NET Core 1.X applications configuring of the JavaScript Engine Switcher maked in the `Startup.cs` file:
 
 ```csharp
 …
@@ -283,4 +283,4 @@ namespace JavaScriptEngineSwitcher.Sample.AspNetCore1Full.Mvc1
 
 <sup>* - This example is valid only for web application created by the “ASP.NET Core Web Application (.NET Framework)” template. If you create a web application based on the “ASP.NET Core Web Application (.NET Core)” template, then you will have only one JS engine - JavaScriptEngineSwitcher.ChakraCore</sup>
 
-First of all, you need to install the JavaScriptEngineSwitcher.Extensions.MsDependencyInjection package, that contains definition of <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> extension method. <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> method adds a instance of <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> class to the services container in the form of singleton and returns value of <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher.EngineFactories">EngineFactories</code> property. It should also be noted, that for configuration of instance of <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> class and individual JS engines do not use the [Microsoft.Extensions.Options](https://github.com/aspnet/Options/tree/dev/src) (it behavior is just simulated).
+First of all, you need to install the JavaScriptEngineSwitcher.Extensions.MsDependencyInjection package, that contains definition of the <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> extension method. <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> method adds a instance of the <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> class to the services container in the form of singleton and returns value of the <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher.EngineFactories">EngineFactories</code> property. It should also be noted, that for configuration of instance of the <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> class and individual JS engines do not use the [Microsoft.Extensions.Options](https://github.com/aspnet/Options/tree/dev/src) (it behavior is just simulated).
