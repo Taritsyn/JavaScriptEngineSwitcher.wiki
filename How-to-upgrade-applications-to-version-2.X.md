@@ -37,6 +37,17 @@ Was renamed the following members of <code title="JavaScriptEngineSwitcher.Core.
  * `CreateJsEngineInstance` method -> `CreateEngine`
  * `CreateDefaultJsEngineInstance` method -> `CreateDefaultEngine`
 
+<code title="JavaScriptEngineSwitcher.Core.Helpers.JsRuntimeErrorHelpers">JsRuntimeErrorHelpers</code> class was renamed to <code title="JavaScriptEngineSwitcher.Core.Helpers.JsErrorHelpers">JsErrorHelpers</code> class.
+
+In <code title="JavaScriptEngineSwitcher.Core.IJsEngine">IJsEngine</code> interface was added `SupportsGarbageCollection` property and `CollectGarbage` method. Since not all JS engines support garbage collection, then before calling of `CollectGarbage` method should always check the value of `SupportsGarbageCollection` property:
+
+```csharp
+if (engine.SupportsGarbageCollection)
+{
+	engine.CollectGarbage();
+}
+```
+
 ### MSIE
 
 <code title="JavaScriptEngineSwitcher.Msie.Configuration.MsieConfiguration">MsieConfiguration</code> class was replaced by <code title="JavaScriptEngineSwitcher.Msie.MsieSettings">MsieSettings</code> class.
@@ -44,6 +55,8 @@ Was renamed the following members of <code title="JavaScriptEngineSwitcher.Core.
 ### V8
 
 <code title="JavaScriptEngineSwitcher.V8.Configuration.V8Configuration">V8Configuration</code> class was replaced by <code title="JavaScriptEngineSwitcher.V8.V8Settings">V8Settings</code> class.
+
+Changed type of `DebugPort` configuration property from `int` to `ushort`
 
 ### Jurassic
 
@@ -281,6 +294,6 @@ namespace JavaScriptEngineSwitcher.Sample.AspNetCore1Full.Mvc1
 }
 ```
 
-<sup>* - This example is valid only for web application created by the “ASP.NET Core Web Application (.NET Framework)” template. If you create a web application based on the “ASP.NET Core Web Application (.NET Core)” template, then you will have only two JS engines: [JavaScriptEngineSwitcher.ChakraCore](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore/2.0.0-alpha2) and [JavaScriptEngineSwitcher.Msie](http://nuget.org/packages/JavaScriptEngineSwitcher.Msie/2.0.0-alpha2)</sup>
+<sup>* - This example is valid only for web application created by the “ASP.NET Core Web Application (.NET Framework)” template. If you create a web application based on the “ASP.NET Core Web Application (.NET Core)” template, then you will have only two JS engines: [JavaScriptEngineSwitcher.ChakraCore](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore/2.0.0-beta1) and [JavaScriptEngineSwitcher.Msie](http://nuget.org/packages/JavaScriptEngineSwitcher.Msie/2.0.0-beta1) (only works in JsRT modes)</sup>
 
 First of all, you need to install the [JavaScriptEngineSwitcher.Extensions.MsDependencyInjection](http://nuget.org/packages/JavaScriptEngineSwitcher.Extensions.MsDependencyInjection/) package, that contains definition of the <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> extension method. <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> method adds a instance of the <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> class to the services container in the form of singleton and returns value of the <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher.EngineFactories">EngineFactories</code> property. It should also be noted, that for configuration of instance of the <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> class and individual JS engines do not use the [Microsoft.Extensions.Options](https://github.com/aspnet/Options/tree/dev/src) (it behavior is just simulated).
