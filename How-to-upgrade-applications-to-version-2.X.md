@@ -54,9 +54,11 @@ if (engine.SupportsGarbageCollection)
 
 ### V8
 
-1. <code title="JavaScriptEngineSwitcher.V8.Configuration.V8Configuration">V8Configuration</code> class was replaced by <code title="JavaScriptEngineSwitcher.V8.V8Settings">V8Settings</code> class.
-2. Changed type of `DebugPort` configuration property from `int` to `ushort`.
-3. Starting with version 2.1.0 native assemblies have been moved to separate packages: [JavaScriptEngineSwitcher.V8.Native.win-x86](http://nuget.org/packages/JavaScriptEngineSwitcher.V8.Native.win-x86) and [JavaScriptEngineSwitcher.V8.Native.win-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.V8.Native.win-x64).
+<code title="JavaScriptEngineSwitcher.V8.Configuration.V8Configuration">V8Configuration</code> class was replaced by <code title="JavaScriptEngineSwitcher.V8.V8Settings">V8Settings</code> class.
+
+Changed type of `DebugPort` configuration property from `int` to `ushort`.
+
+Starting with version 2.1.0 native assemblies have been moved to separate packages: [JavaScriptEngineSwitcher.V8.Native.win-x86](http://nuget.org/packages/JavaScriptEngineSwitcher.V8.Native.win-x86) and [JavaScriptEngineSwitcher.V8.Native.win-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.V8.Native.win-x64).
 
 ### Jurassic
 
