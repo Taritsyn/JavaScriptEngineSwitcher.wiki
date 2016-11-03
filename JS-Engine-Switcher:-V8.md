@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.V8](http://nuget.org/packages/JavaScriptEngineSwitcher.V8) contains adapter `V8JsEngine` (wrapper for the [Microsoft ClearScript.V8](http://clearscript.codeplex.com) version 5.4.7 with support of V8 version 5.3.332.45).
+[JavaScriptEngineSwitcher.V8](http://nuget.org/packages/JavaScriptEngineSwitcher.V8) contains adapter `V8JsEngine` (wrapper for the [Microsoft ClearScript.V8](http://clearscript.codeplex.com) version 5.4.8 with support of V8 version 5.4.500.40).
 
 This package does not contain the native ClearScript and V8 assemblies. Therefore, you need to choose and install the most appropriate package(s) for your platform. The following packages are available:
 
