@@ -54,9 +54,9 @@ if (engine.SupportsGarbageCollection)
 
 ### V8
 
-<code title="JavaScriptEngineSwitcher.V8.Configuration.V8Configuration">V8Configuration</code> class was replaced by <code title="JavaScriptEngineSwitcher.V8.V8Settings">V8Settings</code> class.
-
-Changed type of `DebugPort` configuration property from `int` to `ushort`
+1. <code title="JavaScriptEngineSwitcher.V8.Configuration.V8Configuration">V8Configuration</code> class was replaced by <code title="JavaScriptEngineSwitcher.V8.V8Settings">V8Settings</code> class.
+2. Changed type of `DebugPort` configuration property from `int` to `ushort`.
+3. Starting with version 2.1.0 native assemblies have been moved to separate packages: [JavaScriptEngineSwitcher.V8.Native.win-x86](http://nuget.org/packages/JavaScriptEngineSwitcher.V8.Native.win-x86) and [JavaScriptEngineSwitcher.V8.Native.win-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.V8.Native.win-x64).
 
 ### Jurassic
 
@@ -65,6 +65,10 @@ Changed type of `DebugPort` configuration property from `int` to `ushort`
 ### Jint
 
 <code title="JavaScriptEngineSwitcher.Jint.Configuration.JintConfiguration">JintConfiguration</code> class was replaced by <code title="JavaScriptEngineSwitcher.Jint.JintSettings">JintSettings</code> class.
+
+### ChakraCore
+
+Starting with version 2.1.0 native assemblies for Windows have been moved to separate packages: [JavaScriptEngineSwitcher.ChakraCore.Native.win-x86](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.win-x86) and [JavaScriptEngineSwitcher.ChakraCore.Native.win-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.win-x64).
 
 ## Specificity of configuration
 
