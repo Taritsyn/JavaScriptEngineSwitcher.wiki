@@ -7,3 +7,4 @@
 	* [ChakraCore](/Taritsyn/JavaScriptEngineSwitcher/wiki/JS-Engine-Switcher:-ChakraCore)
 	* [Vroom](/Taritsyn/JavaScriptEngineSwitcher/wiki/JS-Engine-Switcher:-Vroom)
 * [How to upgrade applications to version 2.X](/Taritsyn/JavaScriptEngineSwitcher/wiki/How-to-upgrade-applications-to-version-2.X)
+* [Additional reading and resources](/Taritsyn/JavaScriptEngineSwitcher/wiki/Additional-reading-and-resources)
