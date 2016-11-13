@@ -1,1 +1,81 @@
 [JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains adapter `JintJsEngine` (wrapper for the [Jint](http://github.com/sebastienros/jint) version 2.10.2).
+
+## Engine settings
+
+You can specify a settings of JS engine during its registration:
+
+```csharp
+engineSwitcher.EngineFactories
+	.AddJint(new JintSettings
+	{
+		StrictMode = true
+	})
+	;
+```
+
+If you manually create an instance of JS engine, then you can pass settings via the constructor:
+
+```csharp
+IJsEngine engine = new JintJsEngine(
+	new JintSettings
+	{
+		StrictMode = true
+	}
+);
+```
+
+Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Jint.JintSettings">JintSettings</code> class:
+
+<table border="1" style="font-size: 0.7em">
+	<thead>
+		<tr valign="top">
+			<th>Property name</th>
+			<th>Data&nbsp;type</th>
+			<th>Default value</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td><code>AllowDebuggerStatement</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>Flag for whether to allow the <code>debugger</code> statement to be called in a script.</td>
+		</tr>
+		<tr valign="top">
+			<td><code>EnableDebugging</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>Flag for whether to enable debug mode.</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MaxRecursionDepth</code></td>
+			<td><code title="System.Int32">Int32</code></td>
+			<td><code>-1</code></td>
+			<td>Maximum allowed depth of recursion:
+			<ul>
+				<li><code>-1</code> - recursion without limits;</li>
+				<li><code>N</code> - one scope function can be called no more than N times.</li>
+			</ul>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MaxStatements</code></td>
+			<td><code title="System.Int32">Int32</code></td>
+			<td><code>0</code></td>
+			<td>Maximum number of statements.</td>
+		</tr>
+		<tr valign="top">
+			<td><code>StrictMode</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>Flag for whether to allow run the script in strict mode.</td>
+		</tr>
+		<tr valign="top">
+			<td><code>Timeout</code></td>
+			<td><code title="System.Int32">Int32</code></td>
+			<td><code>0</code></td>
+			<td>Number of milliseconds to wait before the script execution times out.</td>
+		</tr>
+	</tbody>
+</table>
