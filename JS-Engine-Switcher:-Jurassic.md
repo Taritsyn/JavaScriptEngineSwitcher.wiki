@@ -24,6 +24,8 @@ IJsEngine engine = new JurassicJsEngine(
 );
 ```
 
+Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Jurassic.JurassicSettings">JurassicSettings</code> class:
+
 <table border="1" style="font-size: 0.7em">
 	<thead>
 		<tr valign="top">
