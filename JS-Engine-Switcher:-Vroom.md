@@ -1,10 +1,58 @@
 [JavaScriptEngineSwitcher.Vroom](http://nuget.org/packages/JavaScriptEngineSwitcher.Vroom) contains adapter `VroomJsEngine` (wrapper for the [VroomJs](http://github.com/pauldotknopf/vroomjs-core) version 1.2.3 with support of V8 version 3.17.16.2).
 
-For correct working of the VroomJs on Windows require assemblies `msvcr110.dll` from the Visual C++ Redistributable for Visual Studio 2012 and `msvcp140.dll` from the Microsoft Visual C++ 2015 Redistributable.
+For correct working of the VroomJs on Windows require `msvcr110.dll` assembly from the [Visual C++ Redistributable for Visual Studio 2012](http://www.microsoft.com/en-us/download/details.aspx?id=30679) and `msvcp140.dll` assembly from the [Microsoft Visual C++ 2015 Redistributable](http://www.microsoft.com/en-us/download/details.aspx?id=53840).
 
-## Post-install actions
+## Engine settings
 
-If in your system does not assemblies `msvcr110.dll` and `msvcp140.dll`, then download and install the Visual C++ Redistributable Packages for Visual Studio [2012](http://www.microsoft.com/en-us/download/details.aspx?id=30679) and [2015](http://www.microsoft.com/en-us/download/details.aspx?id=53840).
+You can specify a settings of JS engine during its registration:
+
+```csharp
+engineSwitcher.EngineFactories
+	.AddVroom(new VroomSettings
+	{
+		MaxYoungSpaceSize = 4194304,
+		MaxOldSpaceSize = 8388608
+	})
+	;
+```
+
+If you manually create an instance of JS engine, then you can pass settings via the constructor:
+
+```csharp
+IJsEngine engine = new VroomJsEngine(
+	new VroomSettings
+	{
+		MaxYoungSpaceSize = 4194304,
+		MaxOldSpaceSize = 8388608
+	}
+);
+```
+
+Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Vroom.VroomSettings">VroomSettings</code> class:
+
+<table border="1" style="font-size: 0.7em">
+	<thead>
+		<tr valign="top">
+			<th>Property name</th>
+			<th>Data&nbsp;type</th>
+			<th>Default value</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+		<tr valign="top">
+			<td><code>MaxYoungSpaceSize</code></td>
+			<td><code title="System.Int32">Int32</code></td>
+			<td><code>-1</code></td>
+			<td>Maximum size of the young object heap in bytes.</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MaxOldSpaceSize</code></td>
+			<td><code title="System.Int32">Int32</code></td>
+			<td><code>-1</code></td>
+			<td>Maximum size of the old object heap in bytes.</td>
+		</tr>
+	</tbody>
+</table>
 
 ## Known issues
 
