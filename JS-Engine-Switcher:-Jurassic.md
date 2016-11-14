@@ -58,6 +58,25 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Juras
 	</tbody>
 </table>
 
+## Debugging
+
+Jurassic has limited support of the debugging in Visual Studio.
+You can debug only scripts, that have been executed by using the <code title="JavaScriptEngineSwitcher.Core.IJsEngine.ExecuteFile">ExecuteFile</code> method.
+In addition, debuggable script must contain a `debugger` statement (see [MSDN](https://msdn.microsoft.com/en-us/library/0bwt76sk%28v=vs.94%29.aspx) for more details).
+
+Here are steps, that you need to do for start of debugging:
+
+ 1. Switch the solution in debug mode.
+ 2. Set the `EnableDebugging` property of the <code title="JavaScriptEngineSwitcher.Jurassic.JurassicSettings">JurassicSettings</code> to `true`.
+ 3. Add the `debugger` statements in debuggable scripts.
+ 4. Click on the **Start** button.
+ 5. In opened window(s) set breakpoints in the script code.
+ 6. Click on the **Continue** button.
+
+![Jurassic script debugging in Visual Studio 2015](http://i.imgur.com/8v6EpnX.png)
+
+See also [same topic](/paulbartrum/jurassic/wiki/Debugging) in the [Jurassic documentation](/paulbartrum/jurassic/wiki).
+
 ## Known issues
 
 Errors when accessing to the constants of embedded types.
