@@ -86,8 +86,11 @@ Here are steps, that you need to do for start of debugging:
  3. Add the `debugger` statements in debuggable script code.
  4. Click on the **Start** button.
  5. In opened the **Visual Studio Just-In-Time Debugger** window select the **New instance of Microsoft Visual Studio 2012** item:
+
     ![“Visual Studio Just-In-Time Debugger” window](http://i.imgur.com/4dxLXAu.png)
  6. In the Visual Studio debugger window open the script block(s) and set breakpoint(s):
+
     ![Setting of breakpoint in the script blocks](http://i.imgur.com/L77XhLH.png)
  7. Return to the main Visual Studio window and click on the **Continue** button.
+
     ![MSIE script debugging in Visual Studio 2012](http://i.imgur.com/wNdh4PO.png)
