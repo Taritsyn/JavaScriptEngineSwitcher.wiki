@@ -67,13 +67,13 @@ In addition, debuggable script must contain a `debugger` statement (see [MSDN](h
 Here are steps, that you need to do for start of debugging:
 
  1. Switch the solution in debug mode.
- 2. Set the `EnableDebugging` property of the <code title="JavaScriptEngineSwitcher.Jurassic.JurassicSettings">JurassicSettings</code> to `true`.
+ 2. Set the `EnableDebugging` property of the <code title="JavaScriptEngineSwitcher.Jurassic.JurassicSettings">JurassicSettings</code> class to `true`.
  3. Add the `debugger` statements in debuggable scripts.
  4. Click on the **Start** button.
- 5. In opened window(s) set breakpoints in the script code.
+ 5. In opened window(s) set breakpoint(s) in the script code.
  6. Click on the **Continue** button.
 
-![Jurassic script debugging in Visual Studio 2013](http://i.imgur.com/PCQ9xli.png)
+    ![Jurassic script debugging in Visual Studio 2013](http://i.imgur.com/PCQ9xli.png)
 
 See also [same topic](/paulbartrum/jurassic/wiki/Debugging) in the [Jurassic documentation](/paulbartrum/jurassic/wiki).
 
