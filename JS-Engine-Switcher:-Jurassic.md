@@ -60,7 +60,7 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Juras
 
 ## Debugging
 
-Jurassic has limited support of the debugging in Visual Studio.
+Jurassic has limited support of the debugging in Visual Studio 2010-2013.
 You can debug only scripts, that have been executed by using the <code title="JavaScriptEngineSwitcher.Core.IJsEngine.ExecuteFile">ExecuteFile</code> method.
 In addition, debuggable script must contain a `debugger` statement (see [MSDN](https://msdn.microsoft.com/en-us/library/0bwt76sk%28v=vs.94%29.aspx) for more details).
 
@@ -73,7 +73,7 @@ Here are steps, that you need to do for start of debugging:
  5. In opened window(s) set breakpoints in the script code.
  6. Click on the **Continue** button.
 
-![Jurassic script debugging in Visual Studio 2015](http://i.imgur.com/8v6EpnX.png)
+![Jurassic script debugging in Visual Studio 2013](http://i.imgur.com/PCQ9xli.png)
 
 See also [same topic](/paulbartrum/jurassic/wiki/Debugging) in the [Jurassic documentation](/paulbartrum/jurassic/wiki).
 
