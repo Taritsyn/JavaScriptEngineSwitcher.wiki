@@ -1,4 +1,5 @@
 * [Registration of JS engines](/Taritsyn/JavaScriptEngineSwitcher/wiki/Registration-of-JS-engines)
+* [Creating instances of JS engines](/Taritsyn/JavaScriptEngineSwitcher/wiki/Creating-instances-of-JS-engines)
 * JS engines
 	* [MSIE](/Taritsyn/JavaScriptEngineSwitcher/wiki/JS-Engine-Switcher:-MSIE)
 	* [V8](/Taritsyn/JavaScriptEngineSwitcher/wiki/JS-Engine-Switcher:-V8)
