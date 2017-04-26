@@ -42,7 +42,7 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Msie.
 			<td><code>EnableDebugging</code></td>
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
-			<td>Flag for whether to allow debugging in Visual Studio by adding the <code>debugger</code> statement to script code (only works in the <code>ChakraIeJsRt</code> and <code>ChakraEdgeJsRt</code> modes).</td>
+			<td>Flag for whether to allow debugging in Visual Studio by adding the <code>debugger</code> statement to script code.</td>
 		</tr>
 		<tr valign="top">
 			<td><code>EngineMode</code></td>
@@ -76,7 +76,6 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Msie.
 ## Debugging
 
 MSIE JavaScript Engine for .NET has support of the debugging in Visual Studio 2010-2012.
-Script debugging only works in the `ChakraIeJsRt` and `ChakraEdgeJsRt` modes.
 In addition, debuggable script must contain a `debugger` statement (see [MSDN](https://msdn.microsoft.com/en-us/library/0bwt76sk%28v=vs.94%29.aspx) for more details).
 
 Here are steps, that you need to do for start of debugging:
