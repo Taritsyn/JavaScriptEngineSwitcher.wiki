@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains adapter `JintJsEngine` (wrapper for the [Jint](http://github.com/sebastienros/jint) version 2.10.3).
+[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains adapter `JintJsEngine` (wrapper for the [Jint](http://github.com/sebastienros/jint) version 2.10.4).
 
 ## Engine settings
 
