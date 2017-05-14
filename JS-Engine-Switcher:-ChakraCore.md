@@ -3,13 +3,17 @@ Project was based on the code of [Chakra-Samples](http://github.com/Microsoft/Ch
 
 This package does not contain the native implementations of ChakraCore. Therefore, you need to choose and install the most appropriate package(s) for your platform. The following packages are available:
 
- * [JavaScriptEngineSwitcher.ChakraCore.Native.win-x86](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.win-x86)<sup>*</sup> contains the native assemblies for Windows (x86).
- * [JavaScriptEngineSwitcher.ChakraCore.Native.win-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.win-x64)<sup>*</sup> contains the native assemblies for Windows (x64).
+ * [JavaScriptEngineSwitcher.ChakraCore.Native.win-x86](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.win-x86)<sup>1</sup> contains the native assemblies for Windows (x86).
+ * [JavaScriptEngineSwitcher.ChakraCore.Native.win-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.win-x64)<sup>1</sup> contains the native assemblies for Windows (x64).
  * [JavaScriptEngineSwitcher.ChakraCore.Native.win8-arm](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.win8-arm) contains the native assemblies for Windows (ARM). Only compatible with .NET Core and .NET Framework 4.5.
  * [JavaScriptEngineSwitcher.ChakraCore.Native.debian-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.debian-x64) contains the native assemblies for Debian-based Linux (x64) (Debian, Ubuntu and Linux Mint). Only compatible with .NET Core.
- * [JavaScriptEngineSwitcher.ChakraCore.Native.osx-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.osx-x64) contains the native assemblies for OS X (x64). Only compatible with .NET Core.
+ * [JavaScriptEngineSwitcher.ChakraCore.Native.osx-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.osx-x64)<sup>2</sup> contains the native assemblies for OS X (x64). Only compatible with .NET Core.
 
-<sup>* - Requires `msvcp140.dll` assembly from the [Visual C++ Redistributable for Visual Studio 2015](http://www.microsoft.com/en-us/download/details.aspx?id=48145).<sup>
+<sup>1 - Require `msvcp140.dll` assembly from the [Visual C++ Redistributable for Visual Studio 2015](http://www.microsoft.com/en-us/download/details.aspx?id=48145).</sup>
+
+<sup>2 - Require the ICU4C library. To install this library, simply run in your terminal the following command: `brew install icu4c`.</sup>
+
+If you use some other Linux distro, then you can build the ChakraCore assembly by using following [instructions from official repository](https://github.com/Microsoft/ChakraCore/wiki/Building-ChakraCore#linux). Only instead of the latest version of ChakraCore's source code, you need to use a version, that is supported by the JavaScriptEngineSwitcher.ChakraCore.
 
 ## Engine settings
 
