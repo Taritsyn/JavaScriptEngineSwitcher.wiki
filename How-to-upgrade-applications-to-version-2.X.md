@@ -48,6 +48,8 @@ if (engine.SupportsGarbageCollection)
 }
 ```
 
+Since version 2.4.0 in `IJsEngine` interface was added overloaded versions of the `Evaluate`, `Evaluate<T>` and `Execute` methods, which take the document name as second parameter.
+
 ### MSIE
 
 <code title="JavaScriptEngineSwitcher.Msie.Configuration.MsieConfiguration">MsieConfiguration</code> class was replaced by <code title="JavaScriptEngineSwitcher.Msie.MsieSettings">MsieSettings</code> class.
@@ -58,7 +60,7 @@ if (engine.SupportsGarbageCollection)
 
 Changed type of `DebugPort` configuration property from `int` to `ushort`.
 
-Starting with version 2.1.0 native assemblies have been moved to separate packages: [JavaScriptEngineSwitcher.V8.Native.win-x86](http://nuget.org/packages/JavaScriptEngineSwitcher.V8.Native.win-x86) and [JavaScriptEngineSwitcher.V8.Native.win-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.V8.Native.win-x64).
+Since version 2.1.0 native assemblies have been moved to separate packages: [JavaScriptEngineSwitcher.V8.Native.win-x86](http://nuget.org/packages/JavaScriptEngineSwitcher.V8.Native.win-x86) and [JavaScriptEngineSwitcher.V8.Native.win-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.V8.Native.win-x64).
 
 ### Jurassic
 
@@ -70,7 +72,7 @@ Starting with version 2.1.0 native assemblies have been moved to separate packag
 
 ### ChakraCore
 
-Starting with version 2.1.0 native assemblies for Windows have been moved to separate packages: [JavaScriptEngineSwitcher.ChakraCore.Native.win-x86](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.win-x86) and [JavaScriptEngineSwitcher.ChakraCore.Native.win-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.win-x64).
+Since version 2.1.0 native assemblies for Windows have been moved to separate packages: [JavaScriptEngineSwitcher.ChakraCore.Native.win-x86](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.win-x86) and [JavaScriptEngineSwitcher.ChakraCore.Native.win-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.win-x64).
 
 ## Specificity of configuration
 
