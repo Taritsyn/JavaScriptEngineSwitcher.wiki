@@ -2,6 +2,8 @@
 
 For correct working of the VroomJs on Windows require `msvcr110.dll` assembly from the [Visual C++ Redistributable for Visual Studio 2012](http://www.microsoft.com/en-us/download/details.aspx?id=30679) and `msvcp140.dll` assembly from the [Microsoft Visual C++ 2015 Redistributable](http://www.microsoft.com/en-us/download/details.aspx?id=53840).
 
+[VroomJs](http://nuget.org/packages/VroomJs/) package does not contains a native assemblies for Linux and OS X, but you can try to build them by using the following [instruction from official repository](https://github.com/pauldotknopf/vroomjs-core#maclinux).
+
 ## Engine settings
 
 You can specify a settings of JS engine during its registration:
