@@ -9,4 +9,5 @@
 	* [Vroom](/Taritsyn/JavaScriptEngineSwitcher/wiki/JS-Engine-Switcher:-Vroom)
 * Upgrade guides
 	* [2.X](/Taritsyn/JavaScriptEngineSwitcher/wiki/How-to-upgrade-applications-to-version-2.X)
+	* [3.X](/Taritsyn/JavaScriptEngineSwitcher/wiki/How-to-upgrade-applications-to-version-3.X)
 * [Additional reading and resources](/Taritsyn/JavaScriptEngineSwitcher/wiki/Additional-reading-and-resources)
