@@ -9,7 +9,7 @@ This package does not contain the native implementations of ChakraCore. Therefor
  * [JavaScriptEngineSwitcher.ChakraCore.Native.debian-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.debian-x64) contains the native assemblies for Debian-based Linux (x64) (Debian, Ubuntu and Linux Mint). Only compatible with .NET Core.
  * [JavaScriptEngineSwitcher.ChakraCore.Native.osx-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.osx-x64)<sup>2</sup> contains the native assemblies for OS X (x64). Only compatible with .NET Core.
 
-<sup>1 - Require `msvcp140.dll` assembly from the [Visual C++ Redistributable for Visual Studio 2015](https://www.microsoft.com/en-us/download/details.aspx?id=52685).</sup>
+<sup>1 - Require `msvcp140.dll` assembly from the [Visual C++ Redistributable for Visual Studio 2015](https://www.microsoft.com/en-us/download/details.aspx?id=53840).</sup>
 
 <sup>2 - Require the ICU4C library. To install this library, simply run in your terminal the following command: `brew install icu4c`.</sup>
 
