@@ -5,7 +5,7 @@ This package does not contain the native ClearScript and V8 assemblies. Therefor
  * [JavaScriptEngineSwitcher.V8.Native.win-x86](http://nuget.org/packages/JavaScriptEngineSwitcher.V8.Native.win-x86)<sup>*</sup> contains the native assemblies for Windows (x86).
  * [JavaScriptEngineSwitcher.V8.Native.win-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.V8.Native.win-x64)<sup>*</sup> contains the native assemblies for Windows (x64).
 
-<sup>* - Require `msvcp140.dll` assembly from the [Visual C++ Redistributable for Visual Studio 2015](https://www.microsoft.com/en-us/download/details.aspx?id=52685).<sup>
+<sup>* - Require `msvcp140.dll` assembly from the [Visual C++ Redistributable for Visual Studio 2015](https://www.microsoft.com/en-us/download/details.aspx?id=53840).<sup>
 
 ## Engine settings
 
