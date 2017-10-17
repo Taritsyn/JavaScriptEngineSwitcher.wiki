@@ -21,3 +21,9 @@ if (engine.SupportsScriptInterruption)
 ```
 
 After calling of the `Interrupt` method, execution of scripts ends with an error, therefore you should catch the <code title="JavaScriptEngineSwitcher.Core.JsScriptInterruptedException">JsScriptInterruptedException</code> exception (or catch a more common exception - <code title="JavaScriptEngineSwitcher.Core.JsException">JsException</code>).
+
+### ChakraCore
+
+[JavaScriptEngineSwitcher.ChakraCore.Native.debian-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.debian-x64) package has been replaced by the [JavaScriptEngineSwitcher.ChakraCore.Native.linux-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.linux-x64) package.
+
+ICU-57 library was embedded into the `libChakraCore.so` and `libChakraCore.dylib` assemblies (because of this, assemblies sizes is increased by 2,5 times).
