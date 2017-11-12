@@ -22,6 +22,12 @@ if (engine.SupportsScriptInterruption)
 
 After calling of the `Interrupt` method, execution of scripts ends with an error, therefore you should catch the <code title="JavaScriptEngineSwitcher.Core.JsScriptInterruptedException">JsScriptInterruptedException</code> exception (or catch a more common exception - <code title="JavaScriptEngineSwitcher.Core.JsException">JsException</code>).
 
+### V8
+
+Microsoft ClearScript.V8 and JavaScriptEngineSwitcher.V8 now requires .NET Framework 4.5 or greater.
+
+`MaxExecutableSize` configuration property became obsolete.
+
 ### ChakraCore
 
 [JavaScriptEngineSwitcher.ChakraCore.Native.debian-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.debian-x64) package has been replaced by the [JavaScriptEngineSwitcher.ChakraCore.Native.linux-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.linux-x64) package.
