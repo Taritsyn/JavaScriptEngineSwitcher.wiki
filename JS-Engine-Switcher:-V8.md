@@ -67,19 +67,19 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.V8.V8
 			<td><code>MaxNewSpaceSize</code></td>
 			<td><code title="System.Int32">Int32</code></td>
 			<td><code>0</code></td>
-			<td>Maximum size of the new object heap in mebibytes.</td>
+			<td>Maximum size of the new object heap in megabytes.</td>
 		</tr>
 		<tr valign="top">
 			<td><code>MaxOldSpaceSize</code></td>
 			<td><code title="System.Int32">Int32</code></td>
 			<td><code>0</code></td>
-			<td>Maximum size of the old object heap in mebibytes.</td>
+			<td>Maximum size of the old object heap in megabytes.</td>
 		</tr>
 		<tr valign="top">
 			<td><code>MaxExecutableSize</code></td>
 			<td><code title="System.Int32">Int32</code></td>
 			<td><code>0</code></td>
-			<td>Maximum size of the executable code heap in mebibytes.</td>
+			<td>Maximum size of the executable code heap in megabytes.</td>
 		</tr>
 	</tbody>
 </table>
