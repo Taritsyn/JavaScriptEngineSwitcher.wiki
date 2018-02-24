@@ -1,11 +1,11 @@
-[JavaScriptEngineSwitcher.V8](http://nuget.org/packages/JavaScriptEngineSwitcher.V8) contains adapter `V8JsEngine` (wrapper for the [Microsoft ClearScript.V8](http://github.com/Microsoft/ClearScript) version of May 13, 2017 with support of V8 version 5.5.372.40).
+[JavaScriptEngineSwitcher.V8](http://nuget.org/packages/JavaScriptEngineSwitcher.V8) contains adapter `V8JsEngine` (wrapper for the [Microsoft ClearScript.V8](http://github.com/Microsoft/ClearScript) version 5.4.10 with support of V8 version 5.5.372.40).
 
 This package does not contain the native ClearScript and V8 assemblies. Therefore, you need to choose and install the most appropriate package(s) for your platform. The following packages are available:
 
  * [JavaScriptEngineSwitcher.V8.Native.win-x86](http://nuget.org/packages/JavaScriptEngineSwitcher.V8.Native.win-x86)<sup>*</sup> contains the native assemblies for Windows (x86).
  * [JavaScriptEngineSwitcher.V8.Native.win-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.V8.Native.win-x64)<sup>*</sup> contains the native assemblies for Windows (x64).
 
-<sup>* - Require `msvcp140.dll` assembly from the [Visual C++ Redistributable for Visual Studio 2015](https://www.microsoft.com/en-us/download/details.aspx?id=53840).<sup>
+<sup>* - Requires the [Microsoft Visual C++ 2015 Redistributable](https://www.microsoft.com/en-us/download/details.aspx?id=53840).<sup>
 
 ## Engine settings
 
@@ -64,6 +64,32 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.V8.V8
 			<td>Flag for whether to disable global members.</td>
 		</tr>
 		<tr valign="top">
+			<td><code>HeapSizeSampleInterval</code></td>
+			<td><code title="System.TimeSpan">TimeSpan</code></td>
+			<td><code>TimeSpan.Zero</code></td>
+			<td>
+				<p>Minimum time interval between consecutive heap size samples.</p>
+				<p>This property is effective only when heap size monitoring is enabled (see <code>MaxHeapSize</code> property)</p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MaxExecutableSize</code></td>
+			<td><code title="System.Int32">Int32</code></td>
+			<td><code>0</code></td>
+			<td>Maximum size of the executable code heap in mebibytes.</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MaxHeapSize</code></td>
+			<td><code title="System.UIntPtr">UIntPtr</code></td>
+			<td><code>UIntPtr.Zero</code></td>
+			<td>
+				<p>Soft limit for the size of the V8 runtime's heap in bytes.</p>
+				<p>When it is set to the default value, heap size monitoring is disabled, and scripts with memory leaks or excessive memory usage can cause unrecoverable errors and process termination.</p>
+				<p>A V8 runtime unconditionally terminates the process when it exceeds its resource constraints. This property enables external heap size monitoring that can prevent termination in some scenarios. To be effective, it should be set to a value that is significantly lower than <code>MaxOldSpaceSize</code> property. Note that enabling heap size monitoring results in slower script execution.</p>
+				<p>Exceeding this limit causes the V8 runtime to interrupt script execution and throw an exception.</p>
+			</td>
+		</tr>
+		<tr valign="top">
 			<td><code>MaxNewSpaceSize</code></td>
 			<td><code title="System.Int32">Int32</code></td>
 			<td><code>0</code></td>
@@ -76,10 +102,14 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.V8.V8
 			<td>Maximum size of the old object heap in mebibytes.</td>
 		</tr>
 		<tr valign="top">
-			<td><code>MaxExecutableSize</code></td>
-			<td><code title="System.Int32">Int32</code></td>
-			<td><code>0</code></td>
-			<td>Maximum size of the executable code heap in mebibytes.</td>
+			<td><code>MaxStackUsage</code></td>
+			<td><code title="System.UIntPtr">UIntPtr</code></td>
+			<td><code>UIntPtr.Zero</code></td>
+			<td>
+				<p>Maximum amount by which the V8 runtime is permitted to grow the stack during script execution in bytes.</p>
+				<p>When it is set to the default value, no stack usage limit is enforced, and scripts with unchecked recursion or other excessive stack usage can cause unrecoverable errors and process termination.</p>
+				<p>Note that the V8 runtime does not monitor stack usage while a host call is in progress. Monitoring is resumed when control returns to the runtime.</p>
+			</td>
 		</tr>
 	</tbody>
 </table>
