@@ -84,8 +84,8 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Chakr
 		<tr valign="top">
 			<td><code>MemoryLimit</code></td>
 			<td><code title="System.UIntPtr">UIntPtr</code></td>
-			<td>&nbsp;</td>
-			<td>Current memory limit for a runtime in bytes.</td>
+			<td><code>new UIntPtr(uint.MaxValue)</code> or <code>new UIntPtr(ulong.MaxValue)</code></td>
+			<td>Current memory limit for a runtime in bytes. By default, no limit.</td>
 		</tr>
 	</tbody>
 </table>
