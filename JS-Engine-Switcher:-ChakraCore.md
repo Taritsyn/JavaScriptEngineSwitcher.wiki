@@ -13,6 +13,39 @@ This package does not contain the native implementations of ChakraCore. Therefor
 
 If you need support for other operating systems, then you can build the ChakraCore assembly by using following [instructions from official repository](https://github.com/Microsoft/ChakraCore/wiki/Building-ChakraCore). Only instead of the latest version of ChakraCore's source code, you need to use a version, that is supported by the JavaScriptEngineSwitcher.ChakraCore.
 
+### Mono support
+
+JavaScriptEngineSwitcher.ChakraCore.Native.linux-x64 and JavaScriptEngineSwitcher.ChakraCore.Native.osx-x64 packages do not support installation under [Mono](http://www.mono-project.com/), but you can to install the native assemblies manually.
+
+#### Linux
+
+First you need to get the `libChakraCore.so` assembly file. You have 3 ways to do this:
+
+ 1. Download a assembly file from [official repository](https://github.com/Microsoft/ChakraCore/releases).
+ 1. Extract a assembly file from the [JavaScriptEngineSwitcher.ChakraCore.Native.linux-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.linux-x64/) package. The `libChakraCore.so` file is located in the `runtimes/linux-x64/native/` directory of NuGet package.
+ 1. [Build a assembly file](https://github.com/Microsoft/ChakraCore/wiki/Building-ChakraCore#linux) from the source code.
+
+Afterwards open a terminal window and change directory to the directory where the `libChakraCore.so` file is located. Next, enter the following command:
+
+```
+sudo cp libChakraCore.so /usr/local/lib/
+sudo ldconfig
+```
+
+#### OS X
+
+First you need to get the `libChakraCore.dylib` assembly file. You have 3 ways to do this:
+
+ 1. Download a assembly file from [official repository](https://github.com/Microsoft/ChakraCore/releases).
+ 1. Extract a assembly file from the [JavaScriptEngineSwitcher.ChakraCore.Native.osx-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.osx-x64/) package. The `libChakraCore.dylib` file is located in the `runtimes/osx-x64/native/` directory of NuGet package.
+ 1. [Build a assembly file](https://github.com/Microsoft/ChakraCore/wiki/Building-ChakraCore#os-x) from the source code.
+
+Afterwards open a terminal window and change directory to the directory where the `libChakraCore.dylib` file is located. Next, enter the following command:
+
+```
+mkdir -p /usr/local/lib/ && cp libChakraCore.dylib "$_"
+```
+
 ## Engine settings
 
 You can specify a settings of JS engine during its registration:
