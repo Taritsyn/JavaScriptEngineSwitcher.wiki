@@ -39,6 +39,85 @@ Now exception hierarchy looks like this:
     * <code title="JavaScriptEngineSwitcher.Core.JsUsageException">JsUsageException</code>
   * <code title="JavaScriptEngineSwitcher.Core.JsEngineNotFoundException">JsEngineNotFoundException</code>
 
+#### Script pre-compilation
+
+In <code title="JavaScriptEngineSwitcher.Core.IJsEngine">IJsEngine</code> interface was added `SupportsScriptPrecompilation` property and three new methods: `Precompile`, `PrecompileFile` and `PrecompileResource`.
+
+`Precompile`, `PrecompileFile` and `PrecompileResource` methods create an object, that implements the <code title="JavaScriptEngineSwitcher.Core.IPrecompiledScript">IPrecompiledScript</code> interface. This object is a pre-compiled script, that can be used by different instances of JS engine (an overloaded version of the `Execute` method is used for this). This approach allows you to save time when you initialize multiple instances of JS engine by the same script.
+
+```csharp
+const string sourceCode = @"function declensionOfNumerals(number, titles) {
+	var result,
+		titleIndex,
+		cases = [2, 0, 1, 1, 1, 2],
+		caseIndex
+		;
+
+	if (number % 100 > 4 && number % 100 < 20) {
+		titleIndex = 2;
+	}
+	else {
+		caseIndex = number % 10 < 5 ? number % 10 : 5;
+		titleIndex = cases[caseIndex];
+	}
+
+	result = titles[titleIndex];
+
+	return result;
+}
+
+function declinationOfSeconds(number) {
+	return declensionOfNumerals(number, ['секунда', 'секунды', 'секунд']);
+}";
+const string functionName = "declinationOfSeconds";
+
+IJsEngineSwitcher engineSwitcher = JsEngineSwitcher.Current;
+IPrecompiledScript precompiledCode = null;
+
+using (var engine = engineSwitcher.CreateDefaultEngine())
+{
+	precompiledCode = engine.Precompile(sourceCode, "declinationOfSeconds.js");
+	engine.Execute(precompiledCode);
+
+	const int input0 = 0;
+	string output0 = engine.CallFunction<string>(functionName, input0);
+
+	Console.WriteLine("{0} {1}", input0, output0);
+}
+
+using (var firstEngine = engineSwitcher.CreateDefaultEngine())
+{
+	firstEngine.Execute(precompiledCode);
+
+	const int input1 = 1;
+	string output1 = firstEngine.CallFunction<string>(functionName, input1);
+
+	Console.WriteLine("{0} {1}", input1, output1);
+}
+
+using (var secondEngine = engineSwitcher.CreateDefaultEngine())
+{
+	secondEngine.Execute(precompiledCode);
+
+	const int input2 = 42;
+	string output2 = secondEngine.CallFunction<string>(functionName, input2);
+
+	Console.WriteLine("{0} {1}", input2, output2);
+}
+
+using (var thirdEngine = engineSwitcher.CreateDefaultEngine())
+{
+	thirdEngine.Execute(precompiledCode);
+
+	const int input3 = 600;
+	string output3 = thirdEngine.CallFunction<string>(functionName, input3);
+
+	Console.WriteLine("{0} {1}", input3, output3);
+}
+```
+
+Since not all JS engines support ability to pre-compile scripts, then before creating and executing pre-compiled scripts should always check the value of `SupportsScriptPrecompilation` property.
+
 #### Script interruption
 
 In <code title="JavaScriptEngineSwitcher.Core.IJsEngine">IJsEngine</code> interface was added `SupportsScriptInterruption` property and `Interrupt` method. Since not all JS engines support ability to interrupt execution of the script, then before calling of `Interrupt` method should always check the value of `SupportsScriptInterruption` property:
