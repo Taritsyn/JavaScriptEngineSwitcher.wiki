@@ -10,6 +10,26 @@ Now you can implement your own version of the <code title="JavaScriptEngineSwitc
 JsEngineSwitcher.Current = new MyJsEngineSwitcher();
 ```
 
+In ASP.NET Core applications where the [JavaScriptEngineSwitcher.Extensions.MsDependencyInjection](http://nuget.org/packages/JavaScriptEngineSwitcher.Extensions.MsDependencyInjection/) package is installed, this is done as follows:
+
+```csharp
+public class Startup
+{
+	…
+	public void ConfigureServices(IServiceCollection services)
+	{
+		…
+		services.AddJsEngineSwitcher(new MyJsEngineSwitcher(), options =>
+			…
+		)
+			…
+			;
+		…
+	}
+	…
+}
+```
+
 Because of appearance of this feature, you need to make changes in the source code of your applications: change the type of variables, parameters or properties from <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> to <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher">IJsEngineSwitcher</code>.
 
 #### Reorganization of exceptions
