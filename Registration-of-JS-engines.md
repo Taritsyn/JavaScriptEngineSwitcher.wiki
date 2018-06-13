@@ -166,9 +166,9 @@ In ASP.NET Web Pages sites instead of the `App_Start/JsEngineSwitcherConfig.cs` 
 }
 ```
 
-### ASP.NET Core 1.X
+### ASP.NET Core
 
-In ASP.NET Core 1.X applications configuring of the JavaScript Engine Switcher maked in the `Startup.cs` file:
+In ASP.NET Core applications configuring of the JavaScript Engine Switcher maked in the `Startup.cs` file:
 
 ```csharp
 …
