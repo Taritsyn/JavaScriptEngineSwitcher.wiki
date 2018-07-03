@@ -97,7 +97,7 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Chakr
 			<td>Flag for whether to disable calls of <code>eval</code> function.</td>
 		</tr>
 		<tr valign="top">
-			<td><code>DisableExecutablePageAllocation</code></td>
+			<td><code>DisableExecutablePage&shy;Allocation</code></td>
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
