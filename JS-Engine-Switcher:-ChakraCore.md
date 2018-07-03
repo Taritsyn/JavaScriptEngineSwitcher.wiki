@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.ChakraCore](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore) contains adapter `ChakraCoreJsEngine` (wrapper for the [ChakraCore](http://github.com/Microsoft/ChakraCore) version 1.8.5).
+[JavaScriptEngineSwitcher.ChakraCore](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore) contains adapter `ChakraCoreJsEngine` (wrapper for the [ChakraCore](http://github.com/Microsoft/ChakraCore) version 1.10.0).
 Project was based on the code of [Chakra-Samples](http://github.com/Microsoft/Chakra-Samples) and [jsrt-dotnet](http://github.com/robpaveza/jsrt-dotnet).
 
 This package does not contain the native implementations of ChakraCore. Therefore, you need to choose and install the most appropriate package(s) for your platform. The following packages are available:
@@ -95,6 +95,16 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Chakr
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>Flag for whether to disable calls of <code>eval</code> function.</td>
+		</tr>
+		<tr valign="top">
+			<td><code>DisableExecutablePageAllocation</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>
+				<p>Flag for whether to disable executable page allocation.</p>
+				<p>This also implies that Native Code generation will be turned off.</p>
+				<p>Note that this will break JavaScript stack decoding in tools like WPA since they rely on allocation of unique thunks to interpret each function and allocation of those thunks will be disabled as well.</p>
+			</td>
 		</tr>
 		<tr valign="top">
 			<td><code>DisableFatalOnOOM</code></td>
