@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.ChakraCore](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore) contains adapter `ChakraCoreJsEngine` (wrapper for the [ChakraCore](http://github.com/Microsoft/ChakraCore) version 1.10.0).
+[JavaScriptEngineSwitcher.ChakraCore](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore) contains adapter `ChakraCoreJsEngine` (wrapper for the [ChakraCore](http://github.com/Microsoft/ChakraCore) version 1.10.1).
 Project was based on the code of [Chakra-Samples](http://github.com/Microsoft/Chakra-Samples) and [jsrt-dotnet](http://github.com/robpaveza/jsrt-dotnet).
 
 This package does not contain the native implementations of ChakraCore. Therefore, you need to choose and install the most appropriate package(s) for your platform. The following packages are available:
@@ -88,7 +88,7 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Chakr
 			<td><code>DisableBackgroundWork</code></td>
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
-			<td>For whether to disable any background work (such as garbage collection).</td>
+			<td>Flag for whether to disable any background work (such as garbage collection).</td>
 		</tr>
 		<tr valign="top">
 			<td><code>DisableEval</code></td>
