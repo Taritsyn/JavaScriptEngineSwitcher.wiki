@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.Jurassic](http://nuget.org/packages/JavaScriptEngineSwitcher.Jurassic) contains adapter `JurassicJsEngine` (wrapper for the [Jurassic](http://github.com/paulbartrum/jurassic) version of June 7, 2018).
+[JavaScriptEngineSwitcher.Jurassic](http://nuget.org/packages/JavaScriptEngineSwitcher.Jurassic) contains adapter `JurassicJsEngine` (wrapper for the [Jurassic](http://github.com/paulbartrum/jurassic) version of February 24, 2018).
 
 ## Engine settings
 
