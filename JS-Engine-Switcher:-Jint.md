@@ -49,6 +49,12 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Jint.
 			<td>Flag for whether to enable debug mode.</td>
 		</tr>
 		<tr valign="top">
+			<td><code>LocalTimeZone</code></td>
+			<td><code title="System.TimeZoneInfo">TimeZoneInfo</code></td>
+			<td><code>TimeZoneInfo.Local</code></td>
+			<td>Local time zone for the <code>Date</code> objects in the script.</td>
+		</tr>
+		<tr valign="top">
 			<td><code>MaxRecursionDepth</code></td>
 			<td><code title="System.Int32">Int32</code></td>
 			<td><code>-1</code></td>
