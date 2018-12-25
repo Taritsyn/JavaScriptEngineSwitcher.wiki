@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.Msie](http://nuget.org/packages/JavaScriptEngineSwitcher.Msie) contains adapter `MsieJsEngine` (wrapper for the [MSIE JavaScript Engine for .Net](http://github.com/Taritsyn/MsieJavaScriptEngine)).
+[JavaScriptEngineSwitcher.Msie](http://nuget.org/packages/JavaScriptEngineSwitcher.Msie) contains adapter `MsieJsEngine` (wrapper for the [MSIE JavaScript Engine for .NET](http://github.com/Taritsyn/MsieJavaScriptEngine)).
 
 For correct working of the MSIE JavaScript Engine it is recommended to install Internet Explorer 9+ or Microsoft Edge on the machine.
 
@@ -50,12 +50,22 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Msie.
 			<td><code>Auto</code></td>
 			<td>JS engine mode. Can take the following values:
 			<ul>
-				<li><code>Auto</code>. Automatically selects the most modern JS engine from available on the machine.</li>
+				<li><code>Auto</code>. Automatically selects the most modern JavaScript engine from available on the machine.</li>
 				<li><code>Classic</code>. Classic MSIE JavaScript engine (supports ECMAScript 3 with possibility of using the ECMAScript 5 Polyfill and the JSON2 library). Requires Internet Explorer 6 or higher on the machine. <strong>Not supported in version for .NET Core.</strong></li>
 				<li><code>ChakraActiveScript</code>. ActiveScript version of Chakra JavaScript engine (supports ECMAScript 5). Requires Internet Explorer 9 or higher on the machine. <strong>Not supported in version for .NET Core.</strong></li>
 				<li><code>ChakraIeJsRt</code>. “IE” JsRT version of Chakra JavaScript engine (supports ECMAScript 5). Requires Internet Explorer 11 or Microsoft Edge on the machine.</li>
 				<li><code>ChakraEdgeJsRt</code>. “Edge” JsRT version of Chakra JavaScript engine (supports ECMAScript 5). Requires Microsoft Edge on the machine.</li>
 			</ul>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MaxStackSize</code></td>
+			<td><code title="System.Int32">Int32</code></td>
+			<td><code>503 808</code> or <code>1 007 616</code></td>
+			<td>
+				<p>Maximum stack size in bytes.</p>
+				<p>Set a <code>0</code> to use the default maximum stack size specified in the header for the executable.</p>
+				<p><strong>Not supported in version for .NET Core 1.X.</strong></p>
 			</td>
 		</tr>
 		<tr valign="top">

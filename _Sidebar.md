@@ -1,11 +1,12 @@
 * [Registration of JS engines](/Taritsyn/JavaScriptEngineSwitcher/wiki/Registration-of-JS-engines)
 * [Creating instances of JS engines](/Taritsyn/JavaScriptEngineSwitcher/wiki/Creating-instances-of-JS-engines)
 * JS engines
-	* [MSIE](/Taritsyn/JavaScriptEngineSwitcher/wiki/MSIE)
-	* [V8](/Taritsyn/JavaScriptEngineSwitcher/wiki/V8)
-	* [Jurassic](/Taritsyn/JavaScriptEngineSwitcher/wiki/Jurassic)
-	* [Jint](/Taritsyn/JavaScriptEngineSwitcher/wiki/Jint)
 	* [ChakraCore](/Taritsyn/JavaScriptEngineSwitcher/wiki/ChakraCore)
+	* [Jint](/Taritsyn/JavaScriptEngineSwitcher/wiki/Jint)
+	* [Jurassic](/Taritsyn/JavaScriptEngineSwitcher/wiki/Jurassic)
+	* [MSIE](/Taritsyn/JavaScriptEngineSwitcher/wiki/MSIE)
+	* [NiL](/Taritsyn/JavaScriptEngineSwitcher/wiki/NiL)
+	* [V8](/Taritsyn/JavaScriptEngineSwitcher/wiki/V8)
 	* [Vroom](/Taritsyn/JavaScriptEngineSwitcher/wiki/Vroom)
 * Upgrade guides
 	* [2.X](/Taritsyn/JavaScriptEngineSwitcher/wiki/How-to-upgrade-applications-to-version-2.X)

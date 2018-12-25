@@ -1,4 +1,4 @@
-After installing NuGet packages, you need to register JS engines. For registration of JS engines uses the following properties of <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> class:
+After installing NuGet packages, you need to register JS engines. For registration of JS engines uses the following properties of <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher">IJsEngineSwitcher</code> interface:
 
 <table border="1">
 	<thead>
@@ -29,21 +29,22 @@ After installing NuGet packages, you need to register JS engines. For registrati
 	</tbody>
 </table>
 
-The table shows, that the `EngineFactories` property is empty by default, i.e. is not registered any JS engine. In version 1.X JS engines were registered automatically during installation of corresponding NuGet packages (by using transformations of configuration files). In version 2.X registration of JS engines you need to make manually.
+The table shows, that the `EngineFactories` property is empty by default, i.e. is not registered any JS engine. In version 1.X JS engines were registered automatically during installation of corresponding NuGet packages (by using transformations of configuration files). Since version 2.X registration of JS engines you need to make manually.
 
-Registration of JS engines should be done only once, and before to call of the `CreateEngine` and `CreateDefaultEngine` methods of <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> class. In general, configuration of the JavaScript Engine Switcher is as follows:
+Registration of JS engines should be done only once, and before to call of the `CreateEngine` and `CreateDefaultEngine` methods of <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher">IJsEngineSwitcher</code> interface. In general, configuration of the JavaScript Engine Switcher is as follows:
 
 ```csharp
-JsEngineSwitcher engineSwitcher = JsEngineSwitcher.Instance;
+IJsEngineSwitcher engineSwitcher = JsEngineSwitcher.Current;
 engineSwitcher.EngineFactories.Add(new ChakraCoreJsEngineFactory());
 engineSwitcher.EngineFactories.Add(new JintJsEngineFactory());
 engineSwitcher.EngineFactories.Add(new JurassicJsEngineFactory());
 engineSwitcher.EngineFactories.Add(new MsieJsEngineFactory(new MsieSettings
 {
-	UseEcmaScript5Polyfill = true,
-	UseJson2Library = true
+	EngineMode = JsEngineMode.ChakraIeJsRt
 }));
+engineSwitcher.EngineFactories.Add(new NiLJsEngineFactory());
 engineSwitcher.EngineFactories.Add(new V8JsEngineFactory());
+engineSwitcher.EngineFactories.Add(new VroomJsEngineFactory());
 
 engineSwitcher.DefaultEngineName = "ChakraCoreJsEngine";
 ```
@@ -51,17 +52,18 @@ engineSwitcher.DefaultEngineName = "ChakraCoreJsEngine";
 This code can be simplified by using extension methods and constants:
 
 ```csharp
-JsEngineSwitcher engineSwitcher = JsEngineSwitcher.Instance;
+JsEngineSwitcher engineSwitcher = JsEngineSwitcher.Current;
 engineSwitcher.EngineFactories
 	.AddChakraCore()
 	.AddJint()
 	.AddJurassic()
 	.AddMsie(new MsieSettings
 	{
-		UseEcmaScript5Polyfill = true,
-		UseJson2Library = true
+		EngineMode = JsEngineMode.ChakraIeJsRt
 	})
+	.AddNiL()
 	.AddV8()
+	.AddVroom()
 	;
 
 engineSwitcher.DefaultEngineName = ChakraCoreJsEngine.EngineName;
@@ -81,13 +83,15 @@ using JavaScriptEngineSwitcher.Core;
 using JavaScriptEngineSwitcher.Jint;
 using JavaScriptEngineSwitcher.Jurassic;
 using JavaScriptEngineSwitcher.Msie;
+using JavaScriptEngineSwitcher.NiL;
 using JavaScriptEngineSwitcher.V8;
+using JavaScriptEngineSwitcher.Vroom;
 
-namespace JavaScriptEngineSwitcher.Sample.AspNet4.Mvc4
+namespace JavaScriptEngineSwitcher.Sample.AspNet45.Mvc5
 {
 	public class JsEngineSwitcherConfig
 	{
-		public static void Configure(JsEngineSwitcher engineSwitcher)
+		public static void Configure(IJsEngineSwitcher engineSwitcher)
 		{
 			engineSwitcher.EngineFactories
 				.AddChakraCore()
@@ -95,10 +99,11 @@ namespace JavaScriptEngineSwitcher.Sample.AspNet4.Mvc4
 				.AddJurassic()
 				.AddMsie(new MsieSettings
 				{
-					UseEcmaScript5Polyfill = true,
-					UseJson2Library = true
+					EngineMode = JsEngineMode.ChakraIeJsRt
 				})
+				.AddNiL()
 				.AddV8()
+				.AddVroom()
 				;
 
 			engineSwitcher.DefaultEngineName = ChakraCoreJsEngine.EngineName;
@@ -116,7 +121,7 @@ using System.Web.Routing;
 
 using JavaScriptEngineSwitcher.Core;
 
-namespace JavaScriptEngineSwitcher.Sample.AspNet4.Mvc4
+namespace JavaScriptEngineSwitcher.Sample.AspNet45.Mvc5
 {
 	public class MvcApplication : HttpApplication
 	{
@@ -124,7 +129,7 @@ namespace JavaScriptEngineSwitcher.Sample.AspNet4.Mvc4
 		{
 			…
 			RouteConfig.RegisterRoutes(RouteTable.Routes);
-			JsEngineSwitcherConfig.Configure(JsEngineSwitcher.Instance);
+			JsEngineSwitcherConfig.Configure(JsEngineSwitcher.Current);
 			…
 		}
 	}
@@ -140,23 +145,26 @@ In ASP.NET Web Pages sites instead of the `App_Start/JsEngineSwitcherConfig.cs` 
 @using JavaScriptEngineSwitcher.Jint
 @using JavaScriptEngineSwitcher.Jurassic
 @using JavaScriptEngineSwitcher.Msie
+@using JavaScriptEngineSwitcher.NiL
 @using JavaScriptEngineSwitcher.V8
+@using JavaScriptEngineSwitcher.Vroom
 
 @{
 	…
 	#region JavaScript Engine Switcher configuration
 
-	JsEngineSwitcher engineSwitcher = JsEngineSwitcher.Instance;
+	IJsEngineSwitcher engineSwitcher = JsEngineSwitcher.Current;
 	engineSwitcher.EngineFactories
 		.AddChakraCore()
 		.AddJint()
 		.AddJurassic()
 		.AddMsie(new MsieSettings
 		{
-			UseEcmaScript5Polyfill = true,
-			UseJson2Library = true
+			EngineMode = JsEngineMode.ChakraIeJsRt
 		})
+		.AddNiL()
 		.AddV8()
+		.AddVroom()
 		;
 
 	engineSwitcher.DefaultEngineName = ChakraCoreJsEngine.EngineName;
@@ -182,8 +190,10 @@ using JavaScriptEngineSwitcher.Extensions.MsDependencyInjection;
 using JavaScriptEngineSwitcher.Jint;
 using JavaScriptEngineSwitcher.Jurassic;
 using JavaScriptEngineSwitcher.Msie;
+using JavaScriptEngineSwitcher.NiL;
 using JavaScriptEngineSwitcher.Sample.Logic.Services;
 using JavaScriptEngineSwitcher.V8;
+using JavaScriptEngineSwitcher.Vroom;
 …
 
 namespace JavaScriptEngineSwitcher.Sample.AspNetCore1Full.Mvc1
@@ -204,10 +214,11 @@ namespace JavaScriptEngineSwitcher.Sample.AspNetCore1Full.Mvc1
 				.AddJint()
 				.AddJurassic()
 				.AddMsie(options => {
-					options.UseEcmaScript5Polyfill = true;
-					options.UseJson2Library = true;
+					options.EngineMode = JsEngineMode.ChakraIeJsRt;
 				})
+				.AddNiL()
 				.AddV8()
+				.AddVroom()
 				;
 
 			// Add framework services.
@@ -219,6 +230,8 @@ namespace JavaScriptEngineSwitcher.Sample.AspNetCore1Full.Mvc1
 }
 ```
 
-<sup>* - This example is valid only for web application created by the “ASP.NET Core Web Application (.NET Framework)” template. If you create a web application based on the “ASP.NET Core Web Application (.NET Core)” template, then you will have only four JS engines: [JavaScriptEngineSwitcher.ChakraCore](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore/), [JavaScriptEngineSwitcher.Msie](http://nuget.org/packages/JavaScriptEngineSwitcher.Msie/) (only works in JsRT modes), [JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) and [JavaScriptEngineSwitcher.Vroom](http://nuget.org/packages/JavaScriptEngineSwitcher.Vroom).</sup>
+<sup>* - This example is valid only for web application created by the “ASP.NET Core Web Application (.NET Framework)” template.
+If you create a web application based on the “ASP.NET Core Web Application (.NET Core)” template, then you will not be able to use the [JavaScriptEngineSwitcher.V8](/Taritsyn/JavaScriptEngineSwitcher/wiki/V8) module because it is not compatible with .NET Core.
+Also it is worth remembering limitations of some modules compatible with .NET Core: [JavaScriptEngineSwitcher.Msie](/Taritsyn/JavaScriptEngineSwitcher/wiki/MSIE) is not cross-platform and only works in JsRT modes, and [JavaScriptEngineSwitcher.Jurassic](/Taritsyn/JavaScriptEngineSwitcher/wiki/Jurassic) supports only .NET Core 2.0 or above.</sup>
 
-First of all, you need to install the [JavaScriptEngineSwitcher.Extensions.MsDependencyInjection](http://nuget.org/packages/JavaScriptEngineSwitcher.Extensions.MsDependencyInjection/) package, that contains definition of the <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> extension method. <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> method adds a instance of the <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> class to the services container in the form of singleton and returns value of the <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher.EngineFactories">EngineFactories</code> property. It should also be noted, that for configuration of instance of the <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> class and individual JS engines do not use the [Microsoft.Extensions.Options](https://github.com/aspnet/Options/tree/dev/src) (it behavior is just simulated).
+First of all, you need to install the [JavaScriptEngineSwitcher.Extensions.MsDependencyInjection](http://nuget.org/packages/JavaScriptEngineSwitcher.Extensions.MsDependencyInjection/) package, that contains definition of the <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> extension method. <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> method adds an instance of a class that implements the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher">IJsEngineSwitcher</code> interface to the services container in the form of singleton and returns value of the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher.EngineFactories">EngineFactories</code> property. It should also be noted, that for configuration the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher">IJsEngineSwitcher</code> interface implementation and individual JS engines do not use the [Microsoft.Extensions.Options](https://github.com/aspnet/Options/tree/dev/src) (it behavior is just simulated).

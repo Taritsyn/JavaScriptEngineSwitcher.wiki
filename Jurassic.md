@@ -40,8 +40,11 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Juras
 			<td><code>EnableDebugging</code></td>
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
-			<td>Flag for whether to enable script debugging features (allows a generation of debug information).
-			If this is set to <code>true</code> performance and memory usage are negatively impacted.</td>
+			<td>
+				<p>Flag for whether to enable script debugging features (allows a generation of debug information).</p>
+				<p>If this is set to <code>true</code> performance and memory usage are negatively impacted.</p>
+				<p><p><strong>Not supported in version for .NET Core.</strong></p></p>
+			</td>
 		</tr>
 		<tr valign="top">
 			<td><code>EnableIlAnalysis</code></td>

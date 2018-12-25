@@ -78,10 +78,10 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Jint.
 			<td>Flag for whether to allow run the script in strict mode.</td>
 		</tr>
 		<tr valign="top">
-			<td><code>Timeout</code></td>
-			<td><code title="System.Int32">Int32</code></td>
-			<td><code>0</code></td>
-			<td>Number of milliseconds to wait before the script execution times out.</td>
+			<td><code>TimeoutInterval</code></td>
+			<td><code title="System.TimeSpan">TimeSpan</code></td>
+			<td><code>TimeSpan.Zero</code></td>
+			<td>Interval to wait before the script execution times out.</td>
 		</tr>
 	</tbody>
 </table>
