@@ -111,7 +111,7 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Chakr
 		<tr valign="top">
 			<td><code>DisableFatalOnOOM</code></td>
 			<td><code title="System.Boolean">Boolean</code></td>
-			<td><code>false</code></td>
+			<td><code>true</code></td>
 			<td>Flag for whether to disable Failfast fatal error on OOM.</td>
 		</tr>
 		<tr valign="top">
