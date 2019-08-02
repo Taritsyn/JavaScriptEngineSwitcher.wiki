@@ -9,7 +9,7 @@ This package does not contain the native implementations of ChakraCore. Therefor
  * [JavaScriptEngineSwitcher.ChakraCore.Native.linux-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.linux-x64) contains the native assembly for Linux (x64). Only compatible with .NET Core.
  * [JavaScriptEngineSwitcher.ChakraCore.Native.osx-x64](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore.Native.osx-x64) contains the native assembly for OS X (x64). Only compatible with .NET Core.
 
-<sup>* - Requires the [Microsoft Visual C++ Redistributable for Visual Studio 2017](https://www.visualstudio.com/downloads/#microsoft-visual-c-redistributable-for-visual-studio-2017).</sup>
+<sup>* - Requires the [Microsoft Visual C++ Redistributable for Visual Studio 2017](https://visualstudio.microsoft.com/vs/older-downloads/#microsoft-visual-c-redistributable-for-visual-studio-2017).</sup>
 
 If you need support for other operating systems, then you can build the ChakraCore assembly by using following [instructions from official repository](https://github.com/Microsoft/ChakraCore/wiki/Building-ChakraCore). Only instead of the latest version of ChakraCore's source code, you need to use a version, that is supported by the JavaScriptEngineSwitcher.ChakraCore.
 
