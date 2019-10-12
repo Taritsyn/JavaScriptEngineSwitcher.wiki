@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains adapter `JintJsEngine` (wrapper for the [Jint](http://github.com/sebastienros/jint) version 2.11.58).
+[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains adapter `JintJsEngine` (wrapper for the [Jint](http://github.com/sebastienros/jint) version 3.0.0 Beta 1612).
 
 ## Engine settings
 
@@ -70,6 +70,21 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Jint.
 			<td><code title="System.Int32">Int32</code></td>
 			<td><code>0</code></td>
 			<td>Maximum number of statements.</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MemoryLimit</code></td>
+			<td><code title="System.Int64">Int64</code></td>
+			<td><code>0</code></td>
+			<td>Current memory limit for a engine in bytes.</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RegexTimeoutInterval</code></td>
+			<td><code title="System.Nullable&lt;System.TimeSpan&gt;">Nullable&lt;TimeSpan&gt;</code></td>
+			<td><code>null</code></td>
+			<td>
+				<p>Timeout interval for regular expressions.</p>
+				<p>If the value of this property is null, then the value of regular expression timeout interval are taken from the <code>TimeoutInterval</code> property.</p>
+			</td>
 		</tr>
 		<tr valign="top">
 			<td><code>StrictMode</code></td>
