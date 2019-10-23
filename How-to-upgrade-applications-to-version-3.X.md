@@ -153,7 +153,7 @@ After calling of the `Interrupt` method, execution of scripts ends with an error
 
 ### V8
 
-Microsoft ClearScript.V8 and JavaScriptEngineSwitcher.V8 now requires .NET Framework 4.5+ and the [Microsoft Visual C++ Redistributable for Visual Studio 2017](https://www.visualstudio.com/downloads/#microsoft-visual-c-redistributable-for-visual-studio-2017).
+Microsoft ClearScript.V8 and JavaScriptEngineSwitcher.V8 now requires .NET Framework 4.5+ and the [Microsoft Visual C++ Redistributable for Visual Studio 2017](https://visualstudio.microsoft.com/vs/older-downloads/#microsoft-visual-c-redistributable-for-visual-studio-2017).
 
 `MaxExecutableSize` configuration property became obsolete.
 
@@ -161,6 +161,10 @@ Microsoft ClearScript.V8 and JavaScriptEngineSwitcher.V8 now requires .NET Frame
 
 `Timeout` configuration property has been replaced by the `TimeoutInterval` property (default `TimeSpan.Zero`).
 
+Since version 3.2.0 no longer supports a .NET Framework 4.0 Client and .NET Standard 1.3.
+
 ### ChakraCore
 
-Now the ChakraCore for Windows requires the [Microsoft Visual C++ Redistributable for Visual Studio 2017](https://www.visualstudio.com/downloads/#microsoft-visual-c-redistributable-for-visual-studio-2017).
+ChakraCore for Windows now requires the [Microsoft Visual C++ Redistributable for Visual Studio 2017](https://visualstudio.microsoft.com/vs/older-downloads/#microsoft-visual-c-redistributable-for-visual-studio-2017).
+
+Since version 3.1.7 the MSVC runtime was embedded into the ChakraCore native assemblies for Windows and you do not need to install the Microsoft Visual C++ Redistributable for Visual Studio 2017.
