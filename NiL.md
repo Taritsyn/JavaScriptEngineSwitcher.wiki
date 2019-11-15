@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.NiL](http://nuget.org/packages/JavaScriptEngineSwitcher.NiL) contains adapter `NiLJsEngine` (wrapper for the [NiL JavaScript Engine](https://github.com/nilproject/NiL.JS) version 2.5.1372).
+[JavaScriptEngineSwitcher.NiL](http://nuget.org/packages/JavaScriptEngineSwitcher.NiL) contains adapter `NiLJsEngine` (wrapper for the [NiL JavaScript Engine](https://github.com/nilproject/NiL.JS) version 2.5.1388).
 
 ## Engine settings
 
@@ -47,6 +47,12 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.NiL.N
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>Flag for whether to enable script debugging features.</td>
+		</tr>
+		<tr valign="top">
+			<td><code>LocalTimeZone</code></td>
+			<td><code title="System.TimeZoneInfo">TimeZoneInfo</code></td>
+			<td><code>TimeZoneInfo.Local</code></td>
+			<td>Local time zone for the <code>Date</code> objects in the script.</td>
 		</tr>
 		<tr valign="top">
 			<td><code>StrictMode</code></td>
