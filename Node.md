@@ -53,7 +53,7 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Node.
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
-				<p>Flag for whether to use the Node.js built-in library (e.g. `require` function, `process` object, etc.).</p>
+				<p>Flag for whether to use the Node.js built-in library (e.g. <code>require</code> function, <code>process</code> object, etc.).</p>
 			</td>
 		</tr>
 	</tbody>
