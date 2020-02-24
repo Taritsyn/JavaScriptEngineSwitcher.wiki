@@ -6,6 +6,7 @@
 	* [Jurassic](/Taritsyn/JavaScriptEngineSwitcher/wiki/Jurassic)
 	* [MSIE](/Taritsyn/JavaScriptEngineSwitcher/wiki/MSIE)
 	* [NiL](/Taritsyn/JavaScriptEngineSwitcher/wiki/NiL)
+	* [Node](/Taritsyn/JavaScriptEngineSwitcher/wiki/Node)
 	* [V8](/Taritsyn/JavaScriptEngineSwitcher/wiki/V8)
 	* [Vroom](/Taritsyn/JavaScriptEngineSwitcher/wiki/Vroom)
 * Upgrade guides
