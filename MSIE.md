@@ -1,6 +1,6 @@
 [JavaScriptEngineSwitcher.Msie](http://nuget.org/packages/JavaScriptEngineSwitcher.Msie) contains adapter `MsieJsEngine` (wrapper for the [MSIE JavaScript Engine for .NET](http://github.com/Taritsyn/MsieJavaScriptEngine)).
 
-For correct working of the MSIE JavaScript Engine it is recommended to install Internet Explorer 9+ or Microsoft Edge on the machine.
+For correct working of the MSIE JavaScript Engine it is recommended to install Internet Explorer 9+ or Microsoft Edge Legacy on the machine.
 
 ## Engine settings
 
@@ -53,8 +53,8 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Msie.
 				<li><code>Auto</code>. Automatically selects the most modern JavaScript engine from available on the machine.</li>
 				<li><code>Classic</code>. Classic MSIE JavaScript engine (supports ECMAScript 3 with possibility of using the ECMAScript 5 Polyfill and the JSON2 library). Requires Internet Explorer 6 or higher on the machine. <strong>Not supported in version for .NET Core.</strong></li>
 				<li><code>ChakraActiveScript</code>. ActiveScript version of Chakra JavaScript engine (supports ECMAScript 5). Requires Internet Explorer 9 or higher on the machine. <strong>Not supported in version for .NET Core.</strong></li>
-				<li><code>ChakraIeJsRt</code>. “IE” JsRT version of Chakra JavaScript engine (supports ECMAScript 5). Requires Internet Explorer 11 or Microsoft Edge on the machine.</li>
-				<li><code>ChakraEdgeJsRt</code>. “Edge” JsRT version of Chakra JavaScript engine (supports ECMAScript 5). Requires Microsoft Edge on the machine.</li>
+				<li><code>ChakraIeJsRt</code>. “IE” JsRT version of Chakra JavaScript engine (supports ECMAScript 5). Requires Internet Explorer 11 or Microsoft Edge Legacy on the machine.</li>
+				<li><code>ChakraEdgeJsRt</code>. “Edge” JsRT version of Chakra JavaScript engine (supports ECMAScript 5). Requires Microsoft Edge Legacy on the machine.</li>
 			</ul>
 			</td>
 		</tr>
