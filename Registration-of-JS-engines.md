@@ -43,6 +43,7 @@ engineSwitcher.EngineFactories.Add(new MsieJsEngineFactory(new MsieSettings
 	EngineMode = JsEngineMode.ChakraIeJsRt
 }));
 engineSwitcher.EngineFactories.Add(new NiLJsEngineFactory());
+engineSwitcher.EngineFactories.Add(new NodeJsEngineFactory());
 engineSwitcher.EngineFactories.Add(new V8JsEngineFactory());
 engineSwitcher.EngineFactories.Add(new VroomJsEngineFactory());
 
@@ -62,6 +63,7 @@ engineSwitcher.EngineFactories
 		EngineMode = JsEngineMode.ChakraIeJsRt
 	})
 	.AddNiL()
+	.AddNode()
 	.AddV8()
 	.AddVroom()
 	;
@@ -84,6 +86,7 @@ using JavaScriptEngineSwitcher.Jint;
 using JavaScriptEngineSwitcher.Jurassic;
 using JavaScriptEngineSwitcher.Msie;
 using JavaScriptEngineSwitcher.NiL;
+using JavaScriptEngineSwitcher.Node;
 using JavaScriptEngineSwitcher.V8;
 using JavaScriptEngineSwitcher.Vroom;
 
@@ -102,6 +105,7 @@ namespace JavaScriptEngineSwitcher.Sample.AspNet45.Mvc5
 					EngineMode = JsEngineMode.ChakraIeJsRt
 				})
 				.AddNiL()
+				.AddNode()
 				.AddV8()
 				.AddVroom()
 				;
@@ -146,6 +150,7 @@ In ASP.NET Web Pages sites instead of the `App_Start/JsEngineSwitcherConfig.cs` 
 @using JavaScriptEngineSwitcher.Jurassic
 @using JavaScriptEngineSwitcher.Msie
 @using JavaScriptEngineSwitcher.NiL
+@using JavaScriptEngineSwitcher.Node
 @using JavaScriptEngineSwitcher.V8
 @using JavaScriptEngineSwitcher.Vroom
 
@@ -163,6 +168,7 @@ In ASP.NET Web Pages sites instead of the `App_Start/JsEngineSwitcherConfig.cs` 
 			EngineMode = JsEngineMode.ChakraIeJsRt
 		})
 		.AddNiL()
+		.AddNode()
 		.AddV8()
 		.AddVroom()
 		;
@@ -196,7 +202,7 @@ using JavaScriptEngineSwitcher.V8;
 using JavaScriptEngineSwitcher.Vroom;
 …
 
-namespace JavaScriptEngineSwitcher.Sample.AspNetCore1Full.Mvc1
+namespace JavaScriptEngineSwitcher.Sample.AspNetCore.Mvc
 {
 	public class Startup
 	{
@@ -217,12 +223,12 @@ namespace JavaScriptEngineSwitcher.Sample.AspNetCore1Full.Mvc1
 					options.EngineMode = JsEngineMode.ChakraIeJsRt;
 				})
 				.AddNiL()
+				.AddNode(services)
 				.AddV8()
 				.AddVroom()
 				;
 
 			// Add framework services.
-			services.AddMvc();
 			…
 		}
 		…
@@ -230,8 +236,6 @@ namespace JavaScriptEngineSwitcher.Sample.AspNetCore1Full.Mvc1
 }
 ```
 
-<sup>* - This example is valid only for web application created by the “ASP.NET Core Web Application (.NET Framework)” template.
-If you create a web application based on the “ASP.NET Core Web Application (.NET Core)” template, then you will not be able to use the [JavaScriptEngineSwitcher.V8](/Taritsyn/JavaScriptEngineSwitcher/wiki/V8) module because it is not compatible with .NET Core.
-Also it is worth remembering limitations of some modules compatible with .NET Core: [JavaScriptEngineSwitcher.Msie](/Taritsyn/JavaScriptEngineSwitcher/wiki/MSIE) is not cross-platform and only works in JsRT modes, and [JavaScriptEngineSwitcher.Jurassic](/Taritsyn/JavaScriptEngineSwitcher/wiki/Jurassic) supports only .NET Core 2.0 or above.</sup>
+<sup>* - This example is valid only for ASP.NET Core applications that supports .NET Framework 4.6.1 and .NET Core App 3.1.</sup>
 
 First of all, you need to install the [JavaScriptEngineSwitcher.Extensions.MsDependencyInjection](http://nuget.org/packages/JavaScriptEngineSwitcher.Extensions.MsDependencyInjection/) package, that contains definition of the <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> extension method. <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> method adds an instance of a class that implements the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher">IJsEngineSwitcher</code> interface to the services container in the form of singleton and returns value of the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher.EngineFactories">EngineFactories</code> property. It should also be noted, that for configuration the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher">IJsEngineSwitcher</code> interface implementation and individual JS engines do not use the [Microsoft.Extensions.Options](https://github.com/aspnet/Options/tree/dev/src) (it behavior is just simulated).

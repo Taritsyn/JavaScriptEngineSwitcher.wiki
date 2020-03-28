@@ -59,6 +59,96 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Node.
 	</tbody>
 </table>
 
+## Runtime settings
+
+In the Jering.Javascript.NodeJS library, the Node.js runtime is represented as a service that implements the <code title="Jering.Javascript.NodeJS.INodeJSService">INodeJSService</code> interface.
+The default implementation of <code title="Jering.Javascript.NodeJS.INodeJSService">INodeJSService</code> is <code title="Jering.Javascript.NodeJS.HttpNodeJSService">HttpNodeJSService</code>, that can be configured by using the following options:
+
+  1. [NodeJSProcessOptions](https://github.com/JeringTech/Javascript.NodeJS#nodejsprocessoptions)
+  1. [OutOfProcessNodeJSServiceOptions](https://github.com/JeringTech/Javascript.NodeJS#outofprocessnodejsserviceoptions)
+
+Since the Node JS service is a singleton, we cannot create its instance inside the <code title="JavaScriptEngineSwitcher.Node.NodeJsEngine">NodeJsEngine</code> class, but we can pass its instance through the constructor:
+
+```charp
+IJsEngine engine = new NodeJsEngine(new MyNodeJSService());
+```
+
+In the case, if using a version of constructor that does not accept the Node JS service as a parameter, then used the default implementation of service - instance of the <code title="JavaScriptEngineSwitcher.Node.DefaultNodeJsService">DefaultNodeJsService</code> class.
+<code title="JavaScriptEngineSwitcher.Node.DefaultNodeJsService">DefaultNodeJsService</code> class is a wrapper around the <a href="https://github.com/JeringTech/Javascript.NodeJS#static-api"><code title="Jering.Javascript.NodeJS.StaticNodeJSService">StaticNodeJSService</code></a> class.
+Therefore, we can use the `Configure` method of <code title="Jering.Javascript.NodeJS.StaticNodeJSService">StaticNodeJSService</code> class to configure the default Node JS service:
+
+```csharp
+…
+using Jering.Javascript.NodeJS;
+…
+using JavaScriptEngineSwitcher.Core;
+using JavaScriptEngineSwitcher.Node;
+…
+
+namespace JavaScriptEngineSwitcher.Sample.ConsoleApp
+{
+	class Program
+	{
+		static void Main(string[] args)
+		{
+			StaticNodeJSService.Configure<OutOfProcessNodeJSServiceOptions>(
+				options => options.TimeoutMS = 300);
+
+			using (IJsEngine engine = new NodeJsEngine())
+			{
+				…
+			}
+		}
+	}
+}
+```
+
+It is worth noting that configuration must be performed before the first instance of <code title="JavaScriptEngineSwitcher.Node.NodeJsEngine">NodeJsEngine</code> class is created.
+
+Next, consider examples of the Node JS service configuration in ASP.NET applications.
+
+### ASP.NET 4.X
+
+Before reading this subsection, you need to read the information from the [“Registration of JS engines > ASP.NET 4.X”](/Taritsyn/JavaScriptEngineSwitcher/wiki/Registration-of-JS-engines#aspnet-4x) subsection.
+
+In ASP.NET MVC, Web Forms and Web Pages configuring of the default Node JS service should be done by using the `Configure` method of <code title="Jering.Javascript.NodeJS.StaticNodeJSService">StaticNodeJSService</code> class:
+
+```csharp
+StaticNodeJSService.Configure<OutOfProcessNodeJSServiceOptions>(
+	options => options.TimeoutMS = 300);
+
+IJsEngineSwitcher engineSwitcher = JsEngineSwitcher.Current;
+engineSwitcher.EngineFactories.AddNode();
+engineSwitcher.DefaultEngineName = NodeJsEngine.EngineName;
+```
+
+To use your own implementation of the Node JS service you need to pass its instance to one version of the `AddNode` method:
+
+```csharp
+JsEngineSwitcher.Current.EngineFactories.AddNode(new MyNodeJSService());
+```
+
+### ASP.NET Core
+
+Before reading this subsection, you need to read the information from the [“Registration of JS engines > ASP.NET Core”](/Taritsyn/JavaScriptEngineSwitcher/wiki/Registration-of-JS-engines#aspnet-core) subsection.
+
+In ASP.NET Core applications configuring of the default Node JS service should be done by using the dependency injection based API:
+
+```csharp
+services.AddNodeJS();
+services.Configure<OutOfProcessNodeJSServiceOptions>(
+	options => options.TimeoutMS = 300);
+
+services.AddJsEngineSwitcher(options =>
+	options.DefaultEngineName = NodeJsEngine.EngineName
+)
+	.AddNode(services)
+	;
+```
+
+The main feature of this example is that a collection of services is passed to the `AddNode` method.
+This is necessary to create an instance of the service with all specified settings.
+
 ## Known issues
 
 Since this module is not based on JS engine, but on runtime, then it does not fully comply with requirements of the JavaScript Engine Switcher:
