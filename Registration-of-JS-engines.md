@@ -186,8 +186,6 @@ In ASP.NET Core applications configuring of the JavaScript Engine Switcher maked
 
 ```csharp
 …
-using Microsoft.AspNetCore.Mvc;
-…
 using Microsoft.Extensions.DependencyInjection;
 …
 
@@ -223,7 +221,7 @@ namespace JavaScriptEngineSwitcher.Sample.AspNetCore.Mvc
 					options.EngineMode = JsEngineMode.ChakraIeJsRt;
 				})
 				.AddNiL()
-				.AddNode(services)
+				.AddNode()
 				.AddV8()
 				.AddVroom()
 				;
