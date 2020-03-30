@@ -157,3 +157,4 @@ Since this module is not based on JS engine, but on runtime, then it does not fu
 1. There is no full support of `null`.
 1. Non-generic versions of the `Evaluate`, `CallFunction` and `GetVariableValue` methods are not supported.
 1. `EmbedHostObject` and `EmbedHostType` methods, that responsible for interop, is also not supported.
+1. In the [multi-process mode of Jering.Javascript.NodeJS](https://github.com/JeringTech/Javascript.NodeJS#concurrency) library can not to store a state of JS engine.
