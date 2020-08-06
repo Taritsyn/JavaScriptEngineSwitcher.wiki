@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.Jurassic](http://nuget.org/packages/JavaScriptEngineSwitcher.Jurassic) contains adapter `JurassicJsEngine` (wrapper for the [Jurassic](http://github.com/paulbartrum/jurassic) version of February 24, 2018).
+[JavaScriptEngineSwitcher.Jurassic](http://nuget.org/packages/JavaScriptEngineSwitcher.Jurassic) contains adapter `JurassicJsEngine` (wrapper for the [Jurassic](http://github.com/paulbartrum/jurassic) version of August 3, 2020).
 
 ## Engine settings
 
@@ -51,6 +51,15 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Juras
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>Flag for whether to disassemble any generated IL and store it in the associated function.</td>
+		</tr>
+		<tr valign="top">
+			<td><code>EnableHostCollectionsEmbeddingByValue</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>
+				<p>Flag for whether to enable conversion of host collections, that are passed or returned to script code, to script arrays.</p>
+				<p>This property does not allow the embedding of host collections by using a <code title="JavaScriptEngineSwitcher.Core.IJsEngine.EmbedHostObject">EmbedHostObject</code> method, it only affects the internal mechanisms of the Jurassic library.</p>
+			</td>
 		</tr>
 		<tr valign="top">
 			<td><code>StrictMode</code></td>
