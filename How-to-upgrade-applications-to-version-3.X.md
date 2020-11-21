@@ -157,11 +157,19 @@ Microsoft ClearScript.V8 and JavaScriptEngineSwitcher.V8 now requires .NET Frame
 
 `MaxExecutableSize` configuration property became obsolete.
 
+Since version 3.3.0 the Microsoft ClearScript.V8 requires the [Microsoft Visual C++ Redistributable for Visual Studio 2019](https://visualstudio.microsoft.com/downloads/#microsoft-visual-c-redistributable-for-visual-studio-2019).
+
+Since version 3.8.0 the MSVC runtime was embedded into the ClearScript.V8 native assemblies for Windows and you do not need to install the Microsoft Visual C++ Redistributable for Visual Studio 2019.
+
+Since version 3.9.0 own versions of the ClearScript's assemblies are no longer build, because the [official NuGet package](https://www.nuget.org/packages/Microsoft.ClearScript.V8) is now used. Therefore, you should also replace in your projects the `JavaScriptEngineSwitcher.V8.Native.*` packages by the `Microsoft.ClearScript.V8.Native.*` packages.
+
 ### Jint
 
 `Timeout` configuration property has been replaced by the `TimeoutInterval` property (default `TimeSpan.Zero`).
 
 Since version 3.2.0 no longer supports a .NET Framework 4.0 Client and .NET Standard 1.3.
+
+Since version 3.5.0 no longer supports a .NET Framework 4.5.
 
 ### ChakraCore
 
