@@ -195,7 +195,8 @@ using JavaScriptEngineSwitcher.Jint;
 using JavaScriptEngineSwitcher.Jurassic;
 using JavaScriptEngineSwitcher.Msie;
 using JavaScriptEngineSwitcher.NiL;
-using JavaScriptEngineSwitcher.Sample.Logic.Services;
+using JavaScriptEngineSwitcher.Node;
+…
 using JavaScriptEngineSwitcher.V8;
 using JavaScriptEngineSwitcher.Vroom;
 …
@@ -234,6 +235,6 @@ namespace JavaScriptEngineSwitcher.Sample.AspNetCore.Mvc
 }
 ```
 
-<sup>* - This example is valid only for ASP.NET Core applications that supports .NET Framework 4.6.1 and .NET Core App 3.1.</sup>
+<sup>* - This example is valid only for ASP.NET Core applications that supports .NET Framework 4.6.1, .NET Core App 3.1 and .NET 5.0.</sup>
 
-First of all, you need to install the [JavaScriptEngineSwitcher.Extensions.MsDependencyInjection](http://nuget.org/packages/JavaScriptEngineSwitcher.Extensions.MsDependencyInjection/) package, that contains definition of the <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> extension method. <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> method adds an instance of a class that implements the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher">IJsEngineSwitcher</code> interface to the services container in the form of singleton and returns value of the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher.EngineFactories">EngineFactories</code> property. It should also be noted, that for configuration the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher">IJsEngineSwitcher</code> interface implementation and individual JS engines do not use the [Microsoft.Extensions.Options](https://github.com/aspnet/Options/tree/dev/src) (it behavior is just simulated).
+First of all, you need to install the [JavaScriptEngineSwitcher.Extensions.MsDependencyInjection](http://nuget.org/packages/JavaScriptEngineSwitcher.Extensions.MsDependencyInjection/) package, that contains definition of the <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> extension method. <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> method adds an instance of a class that implements the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher">IJsEngineSwitcher</code> interface to the services container in the form of singleton and returns value of the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher.EngineFactories">EngineFactories</code> property. It should also be noted, that for configuration the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher">IJsEngineSwitcher</code> interface implementation and individual JS engines do not use the [Microsoft.Extensions.Options](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.options) (it behavior is just simulated).
