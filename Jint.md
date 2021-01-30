@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains adapter `JintJsEngine` (wrapper for the [Jint](http://github.com/sebastienros/jint) version 3.0.0 Beta 1914).
+[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains adapter `JintJsEngine` (wrapper for the [Jint](http://github.com/sebastienros/jint) version 3.0.0 Beta 2002).
 
 ## Engine settings
 
@@ -37,10 +37,29 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Jint.
 	</thead>
 	<tbody>
 		<tr valign="top">
-			<td><code>AllowDebuggerStatement</code></td>
-			<td><code title="System.Boolean">Boolean</code></td>
-			<td><code>false</code></td>
-			<td>Flag for whether to allow the <code>debugger</code> statement to be called in a script.</td>
+			<td><code>DebuggerBreakCallback</code></td>
+			<td><code>Jint.Engine.BreakDelegate</code> delegate</td>
+			<td><code>null</code></td>
+			<td>Debugger break callback.</td>
+		</tr>
+		<tr valign="top">
+			<td><code>DebuggerStatementHandlingMode</code></td>
+			<td><code title="JavaScriptEngineSwitcher.Jint.JsDebuggerStatementHandlingMode">JsDebuggerStatementHandlingMode</code> enumeration</td>
+			<td><code>Ignore</code></td>
+			<td>Handling mode for script <code>debugger</code> statements. Can take the following values:
+			<ul>
+				<li><code>Ignore</code>. No action will be taken when encountering a <code>debugger</code> statement.</li>
+				<li><code>Clr</code>. <code>debugger</code> statements will trigger debugging through the <code>System.Diagnostics.Debugger</code> class.</li>
+				<li><code>Script</code>. <code>debugger</code> statements will trigger a break in Jint's DebugHandler.
+				See the <code>DebuggerBreakCallback</code> configuration property.</li>
+			</ul>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>DebuggerStepCallback</code></td>
+			<td><code>Jint.Engine.DebugStepDelegate</code></td>
+			<td><code>null</code></td>
+			<td>Debugger step callback.</td>
 		</tr>
 		<tr valign="top">
 			<td><code>EnableDebugging</code></td>

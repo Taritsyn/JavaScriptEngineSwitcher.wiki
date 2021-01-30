@@ -38,7 +38,7 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.NiL.N
 	<tbody>
 		<tr valign="top">
 			<td><code>DebuggerCallback</code></td>
-			<td><code title="NiL.JS.Core.DebuggerCallback">DebuggerCallback</code> delegate</td>
+			<td><code>NiL.JS.Core.DebuggerCallback</code> delegate</td>
 			<td><code>null</code></td>
 			<td>Debugger callback.</td>
 		</tr>
