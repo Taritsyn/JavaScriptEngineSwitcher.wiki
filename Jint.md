@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains adapter `JintJsEngine` (wrapper for the [Jint](http://github.com/sebastienros/jint) version 3.0.0 Beta 2034).
+[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains adapter `JintJsEngine` (wrapper for the [Jint](http://github.com/sebastienros/jint) version 3.0.0 Beta 2035).
 
 ## Engine settings
 
@@ -72,6 +72,12 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Jint.
 			<td><code title="System.TimeZoneInfo">TimeZoneInfo</code></td>
 			<td><code>TimeZoneInfo.Local</code></td>
 			<td>Local time zone for the <code>Date</code> objects in the script.</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MaxArraySize</code></td>
+			<td><code title="System.UInt32">UInt32</code></td>
+			<td><code>UInt32.MaxValue</code></td>
+			<td>Maximum size for JavaScript array.</td>
 		</tr>
 		<tr valign="top">
 			<td><code>MaxRecursionDepth</code></td>
