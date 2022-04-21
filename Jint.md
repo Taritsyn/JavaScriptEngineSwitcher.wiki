@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains adapter `JintJsEngine` (wrapper for the [Jint](http://github.com/sebastienros/jint) version 3.0.0 Beta 2037).
+[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains adapter `JintJsEngine` (wrapper for the [Jint](http://github.com/sebastienros/jint) version 3.0.0 Beta 2038).
 
 ## Engine settings
 
@@ -38,7 +38,7 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Jint.
 	<tbody>
 		<tr valign="top">
 			<td><code>DebuggerBreakCallback</code></td>
-			<td><code>Jint.Engine.BreakDelegate</code> delegate</td>
+			<td><code title="Jint.Runtime.Debugger.DebugHandler.DebugEventHandler">DebugEventHandler</code> delegate</td>
 			<td><code>null</code></td>
 			<td>Debugger break callback.</td>
 		</tr>
@@ -57,7 +57,7 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Jint.
 		</tr>
 		<tr valign="top">
 			<td><code>DebuggerStepCallback</code></td>
-			<td><code>Jint.Engine.DebugStepDelegate</code></td>
+			<td><code title="Jint.Runtime.Debugger.DebugHandler.DebugEventHandler">DebugEventHandler</code></td>
 			<td><code>null</code></td>
 			<td>Debugger step callback.</td>
 		</tr>
