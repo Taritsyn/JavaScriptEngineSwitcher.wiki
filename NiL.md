@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.NiL](http://nuget.org/packages/JavaScriptEngineSwitcher.NiL) contains adapter `NiLJsEngine` (wrapper for the [NiL JavaScript Engine](https://github.com/nilproject/NiL.JS) version 2.5.1591).
+[JavaScriptEngineSwitcher.NiL](http://nuget.org/packages/JavaScriptEngineSwitcher.NiL) contains adapter `NiLJsEngine` (wrapper for the [NiL JavaScript Engine](https://github.com/nilproject/NiL.JS) version 2.5.1600).
 
 ## Engine settings
 
