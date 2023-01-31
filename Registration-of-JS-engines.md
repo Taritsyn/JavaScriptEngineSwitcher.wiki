@@ -53,7 +53,7 @@ engineSwitcher.DefaultEngineName = "ChakraCoreJsEngine";
 This code can be simplified by using extension methods and constants:
 
 ```csharp
-JsEngineSwitcher engineSwitcher = JsEngineSwitcher.Current;
+IJsEngineSwitcher engineSwitcher = JsEngineSwitcher.Current;
 engineSwitcher.EngineFactories
 	.AddChakraCore()
 	.AddJint()
