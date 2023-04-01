@@ -35,8 +35,8 @@ You can also directly create instances of JS engines by using constructors:
 ```csharp
 IJsEngine engine = new ChakraCoreJsEngine(new ChakraCoreSettings
 {
-	DisableEval = true,
-	EnableExperimentalFeatures = true
+    DisableEval = true,
+    EnableExperimentalFeatures = true
 });
 ```
 

@@ -10,50 +10,50 @@ You can specify a settings of JS engine during its registration:
 
 ```csharp
 engineSwitcher.EngineFactories
-	.AddVroom(new VroomSettings
-	{
-		MaxYoungSpaceSize = 4194304,
-		MaxOldSpaceSize = 8388608
-	})
-	;
+    .AddVroom(new VroomSettings
+    {
+        MaxYoungSpaceSize = 4194304,
+        MaxOldSpaceSize = 8388608
+    })
+    ;
 ```
 
 If you manually create an instance of JS engine, then you can pass settings via the constructor:
 
 ```csharp
 IJsEngine engine = new VroomJsEngine(
-	new VroomSettings
-	{
-		MaxYoungSpaceSize = 4194304,
-		MaxOldSpaceSize = 8388608
-	}
+    new VroomSettings
+    {
+        MaxYoungSpaceSize = 4194304,
+        MaxOldSpaceSize = 8388608
+    }
 );
 ```
 
 Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Vroom.VroomSettings">VroomSettings</code> class:
 
 <table border="1" style="font-size: 0.7em">
-	<thead>
-		<tr valign="top">
-			<th>Property name</th>
-			<th>Data&nbsp;type</th>
-			<th>Default value</th>
-			<th>Description</th>
-		</tr>
-	</thead>
-		<tr valign="top">
-			<td><code>MaxYoungSpaceSize</code></td>
-			<td><code title="System.Int32">Int32</code></td>
-			<td><code>-1</code></td>
-			<td>Maximum size of the young object heap in bytes.</td>
-		</tr>
-		<tr valign="top">
-			<td><code>MaxOldSpaceSize</code></td>
-			<td><code title="System.Int32">Int32</code></td>
-			<td><code>-1</code></td>
-			<td>Maximum size of the old object heap in bytes.</td>
-		</tr>
-	</tbody>
+    <thead>
+        <tr valign="top">
+            <th>Property name</th>
+            <th>Data&nbsp;type</th>
+            <th>Default value</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+        <tr valign="top">
+            <td><code>MaxYoungSpaceSize</code></td>
+            <td><code title="System.Int32">Int32</code></td>
+            <td><code>-1</code></td>
+            <td>Maximum size of the young object heap in bytes.</td>
+        </tr>
+        <tr valign="top">
+            <td><code>MaxOldSpaceSize</code></td>
+            <td><code title="System.Int32">Int32</code></td>
+            <td><code>-1</code></td>
+            <td>Maximum size of the old object heap in bytes.</td>
+        </tr>
+    </tbody>
 </table>
 
 ## Known issues

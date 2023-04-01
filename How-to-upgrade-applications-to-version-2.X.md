@@ -12,18 +12,18 @@ Therefore, when upgrading the JavaScript Engine Switcher to version 2.X always n
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
-	<configSections>
-		…
-		<sectionGroup name="jsEngineSwitcher">
-			…
-		</sectionGroup>
-		…
-	</configSections>
-	…
-	<jsEngineSwitcher xmlns="http://tempuri.org/JavaScriptEngineSwitcher.Configuration.xsd">
-		…
-	</jsEngineSwitcher>
-	…
+    <configSections>
+        …
+        <sectionGroup name="jsEngineSwitcher">
+            …
+        </sectionGroup>
+        …
+    </configSections>
+    …
+    <jsEngineSwitcher xmlns="http://tempuri.org/JavaScriptEngineSwitcher.Configuration.xsd">
+        …
+    </jsEngineSwitcher>
+    …
 </configuration>
 ```
 
@@ -44,7 +44,7 @@ In <code title="JavaScriptEngineSwitcher.Core.IJsEngine">IJsEngine</code> interf
 ```csharp
 if (engine.SupportsGarbageCollection)
 {
-	engine.CollectGarbage();
+    engine.CollectGarbage();
 }
 ```
 
@@ -84,32 +84,32 @@ The rejection of the declarative approach was due to the following reasons:
 Now for registration of JS engines uses the following properties of <code title="JavaScriptEngineSwitcher.Core.JsEngineSwitcher">JsEngineSwitcher</code> class:
 
 <table border="1">
-	<thead>
-		<tr valign="top">
-			<th>Property name</th>
-			<th>Data type</th>
-			<th>Default value</th>
-			<th>Description</th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr valign="top">
-			<td><code>DefaultEngineName</code></td>
-			<td><code title="System.String">String</code></td>
-			<td>Empty string</td>
-			<td>
-				Name of default JS engine
-			</td>
-		</tr>
-		<tr valign="top">
-			<td><code>EngineFactories</code></td>
-			<td><code title="JavaScriptEngineSwitcher.Core.JsEngineFactoryCollection">JsEngineFactoryCollection</code></td>
-			<td>Empty сollection</td>
-			<td>
-				Collection of JS engine factories
-			</td>
-		</tr>
-	</tbody>
+    <thead>
+        <tr valign="top">
+            <th>Property name</th>
+            <th>Data type</th>
+            <th>Default value</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr valign="top">
+            <td><code>DefaultEngineName</code></td>
+            <td><code title="System.String">String</code></td>
+            <td>Empty string</td>
+            <td>
+                Name of default JS engine
+            </td>
+        </tr>
+        <tr valign="top">
+            <td><code>EngineFactories</code></td>
+            <td><code title="JavaScriptEngineSwitcher.Core.JsEngineFactoryCollection">JsEngineFactoryCollection</code></td>
+            <td>Empty сollection</td>
+            <td>
+                Collection of JS engine factories
+            </td>
+        </tr>
+    </tbody>
 </table>
 
 The table shows, that the `EngineFactories` property is empty by default, i.e. is not registered any JS engine. In version 1.X JS engines were registered automatically during installation of corresponding NuGet packages (by using transformations of configuration files). In version 2.X registration of JS engines you need to make manually.
@@ -123,8 +123,8 @@ engineSwitcher.EngineFactories.Add(new JintJsEngineFactory());
 engineSwitcher.EngineFactories.Add(new JurassicJsEngineFactory());
 engineSwitcher.EngineFactories.Add(new MsieJsEngineFactory(new MsieSettings
 {
-	UseEcmaScript5Polyfill = true,
-	UseJson2Library = true
+    UseEcmaScript5Polyfill = true,
+    UseJson2Library = true
 }));
 engineSwitcher.EngineFactories.Add(new V8JsEngineFactory());
 
@@ -136,16 +136,16 @@ This code can be simplified by using extension methods and constants:
 ```csharp
 JsEngineSwitcher engineSwitcher = JsEngineSwitcher.Instance;
 engineSwitcher.EngineFactories
-	.AddChakraCore()
-	.AddJint()
-	.AddJurassic()
-	.AddMsie(new MsieSettings
-	{
-		UseEcmaScript5Polyfill = true,
-		UseJson2Library = true
-	})
-	.AddV8()
-	;
+    .AddChakraCore()
+    .AddJint()
+    .AddJurassic()
+    .AddMsie(new MsieSettings
+    {
+        UseEcmaScript5Polyfill = true,
+        UseJson2Library = true
+    })
+    .AddV8()
+    ;
 
 engineSwitcher.DefaultEngineName = ChakraCoreJsEngine.EngineName;
 ```
@@ -168,25 +168,25 @@ using JavaScriptEngineSwitcher.V8;
 
 namespace JavaScriptEngineSwitcher.Sample.AspNet4.Mvc4
 {
-	public class JsEngineSwitcherConfig
-	{
-		public static void Configure(JsEngineSwitcher engineSwitcher)
-		{
-			engineSwitcher.EngineFactories
-				.AddChakraCore()
-				.AddJint()
-				.AddJurassic()
-				.AddMsie(new MsieSettings
-				{
-					UseEcmaScript5Polyfill = true,
-					UseJson2Library = true
-				})
-				.AddV8()
-				;
+    public class JsEngineSwitcherConfig
+    {
+        public static void Configure(JsEngineSwitcher engineSwitcher)
+        {
+            engineSwitcher.EngineFactories
+                .AddChakraCore()
+                .AddJint()
+                .AddJurassic()
+                .AddMsie(new MsieSettings
+                {
+                    UseEcmaScript5Polyfill = true,
+                    UseJson2Library = true
+                })
+                .AddV8()
+                ;
 
-			engineSwitcher.DefaultEngineName = ChakraCoreJsEngine.EngineName;
-		}
-	}
+            engineSwitcher.DefaultEngineName = ChakraCoreJsEngine.EngineName;
+        }
+    }
 }
 ```
 
@@ -201,16 +201,16 @@ using JavaScriptEngineSwitcher.Core;
 
 namespace JavaScriptEngineSwitcher.Sample.AspNet4.Mvc4
 {
-	public class MvcApplication : HttpApplication
-	{
-		protected void Application_Start()
-		{
-			…
-			RouteConfig.RegisterRoutes(RouteTable.Routes);
-			JsEngineSwitcherConfig.Configure(JsEngineSwitcher.Instance);
-			…
-		}
-	}
+    public class MvcApplication : HttpApplication
+    {
+        protected void Application_Start()
+        {
+            …
+            RouteConfig.RegisterRoutes(RouteTable.Routes);
+            JsEngineSwitcherConfig.Configure(JsEngineSwitcher.Instance);
+            …
+        }
+    }
 }
 ```
 
@@ -226,26 +226,26 @@ In ASP.NET Web Pages sites instead of the `App_Start/JsEngineSwitcherConfig.cs` 
 @using JavaScriptEngineSwitcher.V8
 
 @{
-	…
-	#region JavaScript Engine Switcher configuration
+    …
+    #region JavaScript Engine Switcher configuration
 
-	JsEngineSwitcher engineSwitcher = JsEngineSwitcher.Instance;
-	engineSwitcher.EngineFactories
-		.AddChakraCore()
-		.AddJint()
-		.AddJurassic()
-		.AddMsie(new MsieSettings
-		{
-			UseEcmaScript5Polyfill = true,
-			UseJson2Library = true
-		})
-		.AddV8()
-		;
+    JsEngineSwitcher engineSwitcher = JsEngineSwitcher.Instance;
+    engineSwitcher.EngineFactories
+        .AddChakraCore()
+        .AddJint()
+        .AddJurassic()
+        .AddMsie(new MsieSettings
+        {
+            UseEcmaScript5Polyfill = true,
+            UseJson2Library = true
+        })
+        .AddV8()
+        ;
 
-	engineSwitcher.DefaultEngineName = ChakraCoreJsEngine.EngineName;
+    engineSwitcher.DefaultEngineName = ChakraCoreJsEngine.EngineName;
 
-	#endregion
-	…
+    #endregion
+    …
 }
 ```
 
@@ -271,34 +271,34 @@ using JavaScriptEngineSwitcher.V8;
 
 namespace JavaScriptEngineSwitcher.Sample.AspNetCore1Full.Mvc1
 {
-	public class Startup
-	{
-		…
-		// This method gets called by the runtime.
-		// Use this method to add services to the container.
-		public void ConfigureServices(IServiceCollection services)
-		{
-			…
-			// Add JavaScriptEngineSwitcher services to the services container.
-			services.AddJsEngineSwitcher(options =>
-				options.DefaultEngineName = ChakraCoreJsEngine.EngineName
-			)
-				.AddChakraCore()
-				.AddJint()
-				.AddJurassic()
-				.AddMsie(options => {
-					options.UseEcmaScript5Polyfill = true;
-					options.UseJson2Library = true;
-				})
-				.AddV8()
-				;
+    public class Startup
+    {
+        …
+        // This method gets called by the runtime.
+        // Use this method to add services to the container.
+        public void ConfigureServices(IServiceCollection services)
+        {
+            …
+            // Add JavaScriptEngineSwitcher services to the services container.
+            services.AddJsEngineSwitcher(options =>
+                options.DefaultEngineName = ChakraCoreJsEngine.EngineName
+            )
+                .AddChakraCore()
+                .AddJint()
+                .AddJurassic()
+                .AddMsie(options => {
+                    options.UseEcmaScript5Polyfill = true;
+                    options.UseJson2Library = true;
+                })
+                .AddV8()
+                ;
 
-			// Add framework services.
-			services.AddMvc();
-			…
-		}
-		…
-	}
+            // Add framework services.
+            services.AddMvc();
+            …
+        }
+        …
+    }
 }
 ```
 

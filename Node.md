@@ -8,55 +8,55 @@ You can specify a settings of JS engine during its registration:
 
 ```csharp
 engineSwitcher.EngineFactories
-	.AddNode(new NodeSettings
-	{
-		TimeoutInterval = TimeSpan.FromMilliseconds(600),
-		UseBuiltinLibrary = true
-	})
-	;
+    .AddNode(new NodeSettings
+    {
+        TimeoutInterval = TimeSpan.FromMilliseconds(600),
+        UseBuiltinLibrary = true
+    })
+    ;
 ```
 
 If you manually create an instance of JS engine, then you can pass settings via the constructor:
 
 ```csharp
 IJsEngine engine = new NodeJsEngine(
-	new NodeSettings
-	{
-		TimeoutInterval = TimeSpan.FromMilliseconds(600),
-		UseBuiltinLibrary = true
-	}
+    new NodeSettings
+    {
+        TimeoutInterval = TimeSpan.FromMilliseconds(600),
+        UseBuiltinLibrary = true
+    }
 );
 ```
 
 Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Node.NodeSettings">NodeSettings</code> class:
 
 <table border="1" style="font-size: 0.7em">
-	<thead>
-		<tr valign="top">
-			<th>Property name</th>
-			<th>Data&nbsp;type</th>
-			<th>Default value</th>
-			<th>Description</th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr valign="top">
-			<td><code>TimeoutInterval</code></td>
-			<td><code title="System.TimeSpan">TimeSpan</code></td>
-			<td><code>TimeSpan.Zero</code></td>
-			<td>
-				<p>Interval to wait before the script execution times out.</p>
-			</td>
-		</tr>
-		<tr valign="top">
-			<td><code>UseBuiltinLibrary</code></td>
-			<td><code title="System.Boolean">Boolean</code></td>
-			<td><code>false</code></td>
-			<td>
-				<p>Flag for whether to use the Node.js built-in library (e.g. <code>require</code> function, <code>process</code> object, etc.).</p>
-			</td>
-		</tr>
-	</tbody>
+    <thead>
+        <tr valign="top">
+            <th>Property name</th>
+            <th>Data&nbsp;type</th>
+            <th>Default value</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr valign="top">
+            <td><code>TimeoutInterval</code></td>
+            <td><code title="System.TimeSpan">TimeSpan</code></td>
+            <td><code>TimeSpan.Zero</code></td>
+            <td>
+                <p>Interval to wait before the script execution times out.</p>
+            </td>
+        </tr>
+        <tr valign="top">
+            <td><code>UseBuiltinLibrary</code></td>
+            <td><code title="System.Boolean">Boolean</code></td>
+            <td><code>false</code></td>
+            <td>
+                <p>Flag for whether to use the Node.js built-in library (e.g. <code>require</code> function, <code>process</code> object, etc.).</p>
+            </td>
+        </tr>
+    </tbody>
 </table>
 
 ## Runtime settings
@@ -87,19 +87,19 @@ using JavaScriptEngineSwitcher.Node;
 
 namespace JavaScriptEngineSwitcher.Sample.ConsoleApp
 {
-	class Program
-	{
-		static void Main(string[] args)
-		{
-			StaticNodeJSService.Configure<OutOfProcessNodeJSServiceOptions>(
-				options => options.TimeoutMS = 300);
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            StaticNodeJSService.Configure<OutOfProcessNodeJSServiceOptions>(
+                options => options.TimeoutMS = 300);
 
-			using (IJsEngine engine = new NodeJsEngine())
-			{
-				…
-			}
-		}
-	}
+            using (IJsEngine engine = new NodeJsEngine())
+            {
+                …
+            }
+        }
+    }
 }
 ```
 
@@ -115,7 +115,7 @@ In ASP.NET MVC, Web Forms and Web Pages configuring of the default Node JS servi
 
 ```csharp
 StaticNodeJSService.Configure<OutOfProcessNodeJSServiceOptions>(
-	options => options.TimeoutMS = 300);
+    options => options.TimeoutMS = 300);
 
 IJsEngineSwitcher engineSwitcher = JsEngineSwitcher.Current;
 engineSwitcher.EngineFactories.AddNode();
@@ -137,13 +137,13 @@ In ASP.NET Core applications configuring of the default Node JS service should b
 ```csharp
 services.AddNodeJS();
 services.Configure<OutOfProcessNodeJSServiceOptions>(
-	options => options.TimeoutMS = 300);
+    options => options.TimeoutMS = 300);
 
 services.AddJsEngineSwitcher(options =>
-	options.DefaultEngineName = NodeJsEngine.EngineName
+    options.DefaultEngineName = NodeJsEngine.EngineName
 )
-	.AddNode(services)
-	;
+    .AddNode(services)
+    ;
 ```
 
 The main feature of this example is that a collection of services is passed to the `AddNode` method.

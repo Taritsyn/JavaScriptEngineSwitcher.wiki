@@ -15,18 +15,18 @@ In ASP.NET Core applications where the [JavaScriptEngineSwitcher.Extensions.MsDe
 ```csharp
 public class Startup
 {
-	…
-	public void ConfigureServices(IServiceCollection services)
-	{
-		…
-		services.AddJsEngineSwitcher(new MyJsEngineSwitcher(), options =>
-			…
-		)
-			…
-			;
-		…
-	}
-	…
+    …
+    public void ConfigureServices(IServiceCollection services)
+    {
+        …
+        services.AddJsEngineSwitcher(new MyJsEngineSwitcher(), options =>
+            …
+        )
+            …
+            ;
+        …
+    }
+    …
 }
 ```
 
@@ -67,27 +67,27 @@ In <code title="JavaScriptEngineSwitcher.Core.IJsEngine">IJsEngine</code> interf
 
 ```csharp
 const string sourceCode = @"function declensionOfNumerals(number, titles) {
-	var result,
-		titleIndex,
-		cases = [2, 0, 1, 1, 1, 2],
-		caseIndex
-		;
+    var result,
+        titleIndex,
+        cases = [2, 0, 1, 1, 1, 2],
+        caseIndex
+        ;
 
-	if (number % 100 > 4 && number % 100 < 20) {
-		titleIndex = 2;
-	}
-	else {
-		caseIndex = number % 10 < 5 ? number % 10 : 5;
-		titleIndex = cases[caseIndex];
-	}
+    if (number % 100 > 4 && number % 100 < 20) {
+        titleIndex = 2;
+    }
+    else {
+        caseIndex = number % 10 < 5 ? number % 10 : 5;
+        titleIndex = cases[caseIndex];
+    }
 
-	result = titles[titleIndex];
+    result = titles[titleIndex];
 
-	return result;
+    return result;
 }
 
 function declinationOfSeconds(number) {
-	return declensionOfNumerals(number, ['секунда', 'секунды', 'секунд']);
+    return declensionOfNumerals(number, ['секунда', 'секунды', 'секунд']);
 }";
 const string functionName = "declinationOfSeconds";
 
@@ -96,43 +96,43 @@ IPrecompiledScript precompiledCode = null;
 
 using (var engine = engineSwitcher.CreateDefaultEngine())
 {
-	precompiledCode = engine.Precompile(sourceCode, "declinationOfSeconds.js");
-	engine.Execute(precompiledCode);
+    precompiledCode = engine.Precompile(sourceCode, "declinationOfSeconds.js");
+    engine.Execute(precompiledCode);
 
-	const int input0 = 0;
-	string output0 = engine.CallFunction<string>(functionName, input0);
+    const int input0 = 0;
+    string output0 = engine.CallFunction<string>(functionName, input0);
 
-	Console.WriteLine("{0} {1}", input0, output0);
+    Console.WriteLine("{0} {1}", input0, output0);
 }
 
 using (var firstEngine = engineSwitcher.CreateDefaultEngine())
 {
-	firstEngine.Execute(precompiledCode);
+    firstEngine.Execute(precompiledCode);
 
-	const int input1 = 1;
-	string output1 = firstEngine.CallFunction<string>(functionName, input1);
+    const int input1 = 1;
+    string output1 = firstEngine.CallFunction<string>(functionName, input1);
 
-	Console.WriteLine("{0} {1}", input1, output1);
+    Console.WriteLine("{0} {1}", input1, output1);
 }
 
 using (var secondEngine = engineSwitcher.CreateDefaultEngine())
 {
-	secondEngine.Execute(precompiledCode);
+    secondEngine.Execute(precompiledCode);
 
-	const int input2 = 42;
-	string output2 = secondEngine.CallFunction<string>(functionName, input2);
+    const int input2 = 42;
+    string output2 = secondEngine.CallFunction<string>(functionName, input2);
 
-	Console.WriteLine("{0} {1}", input2, output2);
+    Console.WriteLine("{0} {1}", input2, output2);
 }
 
 using (var thirdEngine = engineSwitcher.CreateDefaultEngine())
 {
-	thirdEngine.Execute(precompiledCode);
+    thirdEngine.Execute(precompiledCode);
 
-	const int input3 = 600;
-	string output3 = thirdEngine.CallFunction<string>(functionName, input3);
+    const int input3 = 600;
+    string output3 = thirdEngine.CallFunction<string>(functionName, input3);
 
-	Console.WriteLine("{0} {1}", input3, output3);
+    Console.WriteLine("{0} {1}", input3, output3);
 }
 ```
 
@@ -145,7 +145,7 @@ In <code title="JavaScriptEngineSwitcher.Core.IJsEngine">IJsEngine</code> interf
 ```csharp
 if (engine.SupportsScriptInterruption)
 {
-	engine.Interrupt();
+    engine.Interrupt();
 }
 ```
 
