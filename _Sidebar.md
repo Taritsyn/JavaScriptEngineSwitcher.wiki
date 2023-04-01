@@ -9,6 +9,7 @@
 	* [Node](/Taritsyn/JavaScriptEngineSwitcher/wiki/Node)
 	* [V8](/Taritsyn/JavaScriptEngineSwitcher/wiki/V8)
 	* [Vroom](/Taritsyn/JavaScriptEngineSwitcher/wiki/Vroom)
+	* [Yantra](/Taritsyn/JavaScriptEngineSwitcher/wiki/Yantra)
 * Upgrade guides
 	* [2.X](/Taritsyn/JavaScriptEngineSwitcher/wiki/How-to-upgrade-applications-to-version-2.X)
 	* [3.X](/Taritsyn/JavaScriptEngineSwitcher/wiki/How-to-upgrade-applications-to-version-3.X)

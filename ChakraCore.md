@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.ChakraCore](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore) contains adapter `ChakraCoreJsEngine` (wrapper for the [ChakraCore](https://github.com/chakra-core/ChakraCore) version of November 9, 2022.
+[JavaScriptEngineSwitcher.ChakraCore](http://nuget.org/packages/JavaScriptEngineSwitcher.ChakraCore) contains adapter `ChakraCoreJsEngine` (wrapper for the [ChakraCore](https://github.com/chakra-core/ChakraCore) version of January 26, 2023.
 Project was based on the code of [Chakra-Samples](http://github.com/Microsoft/Chakra-Samples) and [jsrt-dotnet](http://github.com/robpaveza/jsrt-dotnet).
 
 This package does not contain the native implementations of ChakraCore. Therefore, you need to choose and install the most appropriate package(s) for your platform. The following packages are available:
@@ -86,6 +86,15 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Chakr
 	</thead>
 	<tbody>
 		<tr valign="top">
+			<td><code>AllowReflection</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>
+				<p>Flag for whether to allow the usage of reflection API in the script code.</p>
+				<p>This affects <code>Object.GetType</code>, <code>Exception.GetType</code>, <code>Exception.TargetSite</code> and <code>Delegate.Method</code>.</p>
+			</td>
+		</tr>
+		<tr valign="top">
 			<td><code>DisableBackgroundWork</code></td>
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
@@ -95,7 +104,7 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Chakr
 			<td><code>DisableEval</code></td>
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
-			<td>Flag for whether to disable calls of <code>eval</code> function.</td>
+			<td>Flag for whether to disable calls of <code>eval</code> function with custom code and <code>Function</code> constructors taking function code as string.</td>
 		</tr>
 		<tr valign="top">
 			<td><code>DisableExecutablePage&shy;Allocation</code></td>

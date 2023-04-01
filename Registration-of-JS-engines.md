@@ -46,6 +46,7 @@ engineSwitcher.EngineFactories.Add(new NiLJsEngineFactory());
 engineSwitcher.EngineFactories.Add(new NodeJsEngineFactory());
 engineSwitcher.EngineFactories.Add(new V8JsEngineFactory());
 engineSwitcher.EngineFactories.Add(new VroomJsEngineFactory());
+engineSwitcher.EngineFactories.Add(new YantraJsEngineFactory());
 
 engineSwitcher.DefaultEngineName = "ChakraCoreJsEngine";
 ```
@@ -66,6 +67,7 @@ engineSwitcher.EngineFactories
 	.AddNode()
 	.AddV8()
 	.AddVroom()
+	.AddYantra()
 	;
 
 engineSwitcher.DefaultEngineName = ChakraCoreJsEngine.EngineName;
@@ -89,8 +91,9 @@ using JavaScriptEngineSwitcher.NiL;
 using JavaScriptEngineSwitcher.Node;
 using JavaScriptEngineSwitcher.V8;
 using JavaScriptEngineSwitcher.Vroom;
+using JavaScriptEngineSwitcher.Yantra;
 
-namespace JavaScriptEngineSwitcher.Sample.AspNet45.Mvc5
+namespace JavaScriptEngineSwitcher.Sample.AspNet461.Mvc5
 {
 	public class JsEngineSwitcherConfig
 	{
@@ -108,6 +111,7 @@ namespace JavaScriptEngineSwitcher.Sample.AspNet45.Mvc5
 				.AddNode()
 				.AddV8()
 				.AddVroom()
+				.AddYantra()
 				;
 
 			engineSwitcher.DefaultEngineName = ChakraCoreJsEngine.EngineName;
@@ -125,7 +129,7 @@ using System.Web.Routing;
 
 using JavaScriptEngineSwitcher.Core;
 
-namespace JavaScriptEngineSwitcher.Sample.AspNet45.Mvc5
+namespace JavaScriptEngineSwitcher.Sample.AspNet461.Mvc5
 {
 	public class MvcApplication : HttpApplication
 	{
@@ -153,6 +157,7 @@ In ASP.NET Web Pages sites instead of the `App_Start/JsEngineSwitcherConfig.cs` 
 @using JavaScriptEngineSwitcher.Node
 @using JavaScriptEngineSwitcher.V8
 @using JavaScriptEngineSwitcher.Vroom
+@using JavaScriptEngineSwitcher.Yantra
 
 @{
 	…
@@ -171,6 +176,7 @@ In ASP.NET Web Pages sites instead of the `App_Start/JsEngineSwitcherConfig.cs` 
 		.AddNode()
 		.AddV8()
 		.AddVroom()
+		.AddYantra()
 		;
 
 	engineSwitcher.DefaultEngineName = ChakraCoreJsEngine.EngineName;
@@ -199,6 +205,7 @@ using JavaScriptEngineSwitcher.Node;
 …
 using JavaScriptEngineSwitcher.V8;
 using JavaScriptEngineSwitcher.Vroom;
+using JavaScriptEngineSwitcher.Yantra;
 …
 
 namespace JavaScriptEngineSwitcher.Sample.AspNetCore.Mvc
@@ -225,6 +232,7 @@ namespace JavaScriptEngineSwitcher.Sample.AspNetCore.Mvc
 				.AddNode()
 				.AddV8()
 				.AddVroom()
+				.AddYantra()
 				;
 
 			// Add framework services.

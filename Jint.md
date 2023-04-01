@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains adapter `JintJsEngine` (wrapper for the [Jint](http://github.com/sebastienros/jint) version 3.0.0 Beta 2046).
+[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains adapter `JintJsEngine` (wrapper for the [Jint](http://github.com/sebastienros/jint) version 3.0.0 Beta 2048).
 
 ## Engine settings
 
@@ -37,6 +37,15 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Jint.
 	</thead>
 	<tbody>
 		<tr valign="top">
+			<td><code>AllowReflection</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>
+				<p>Flag for whether to allow the usage of reflection API in the script code.</p>
+				<p>This affects <code>Object.GetType</code>, <code>Exception.GetType</code>, <code>Exception.TargetSite</code> and <code>Delegate.Method</code>.</p>
+			</td>
+		</tr>
+		<tr valign="top">
 			<td><code>DebuggerBreakCallback</code></td>
 			<td><code title="Jint.Runtime.Debugger.DebugHandler.DebugEventHandler">DebugEventHandler</code> delegate</td>
 			<td><code>null</code></td>
@@ -60,6 +69,12 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Jint.
 			<td><code title="Jint.Runtime.Debugger.DebugHandler.DebugEventHandler">DebugEventHandler</code></td>
 			<td><code>null</code></td>
 			<td>Debugger step callback.</td>
+		</tr>
+		<tr valign="top">
+			<td><code>DisableEval</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>Flag for whether to disable calls of <code>eval</code> function with custom code and <code>Function</code> constructors taking function code as string.</td>
 		</tr>
 		<tr valign="top">
 			<td><code>EnableDebugging</code></td>

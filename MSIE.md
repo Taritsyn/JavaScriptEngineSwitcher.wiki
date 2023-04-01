@@ -39,6 +39,15 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Msie.
 	</thead>
 	<tbody>
 		<tr valign="top">
+			<td><code>AllowReflection</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>
+				<p>Flag for whether to allow the usage of reflection API in the script code.</p>
+				<p>This affects <code>Object.GetType</code>, <code>Exception.GetType</code>, <code>Exception.TargetSite</code> and <code>Delegate.Method</code>.</p>
+			</td>
+		</tr>
+		<tr valign="top">
 			<td><code>EnableDebugging</code></td>
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
