@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.Yantra](http://nuget.org/packages/JavaScriptEngineSwitcher.Yantra) contains adapter `YantraJsEngine` (wrapper for the [Yantra JavaScript Engine](https://yantrajs.com) version 1.2.129).
+[JavaScriptEngineSwitcher.Yantra](http://nuget.org/packages/JavaScriptEngineSwitcher.Yantra) contains adapter `YantraJsEngine` (wrapper for the [Yantra JavaScript Engine](https://yantrajs.com) version 1.2.160).
 
 ## Engine settings
 
