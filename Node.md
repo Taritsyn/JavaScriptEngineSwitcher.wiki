@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.Node](http://nuget.org/packages/JavaScriptEngineSwitcher.Node) contains adapter `NodeJsEngine` (wrapper for the [Jering.Javascript.NodeJS](https://github.com/JeringTech/Javascript.NodeJS) version 6.3.1).
+[JavaScriptEngineSwitcher.Node](http://nuget.org/packages/JavaScriptEngineSwitcher.Node) contains adapter `NodeJsEngine` (wrapper for the [Jering.Javascript.NodeJS](https://github.com/JeringTech/Javascript.NodeJS) version 7.0.0 Beta 4).
 
 This package does not contain the `node.exe`. Therefore, you need to install the [Node.js](https://nodejs.org) and add the `node.exe`'s directory to the `Path` environment variable (automatically done by the official installer).
 
@@ -92,7 +92,7 @@ namespace JavaScriptEngineSwitcher.Sample.ConsoleApp
         static void Main(string[] args)
         {
             StaticNodeJSService.Configure<OutOfProcessNodeJSServiceOptions>(
-                options => options.TimeoutMS = 300);
+                options => options.ConnectionTimeoutMS = 300);
 
             using (IJsEngine engine = new NodeJsEngine())
             {
@@ -115,7 +115,7 @@ In ASP.NET MVC, Web Forms and Web Pages configuring of the default Node JS servi
 
 ```csharp
 StaticNodeJSService.Configure<OutOfProcessNodeJSServiceOptions>(
-    options => options.TimeoutMS = 300);
+    options => options.ConnectionTimeoutMS = 300);
 
 IJsEngineSwitcher engineSwitcher = JsEngineSwitcher.Current;
 engineSwitcher.EngineFactories.AddNode();
@@ -137,7 +137,7 @@ In ASP.NET Core applications configuring of the default Node JS service should b
 ```csharp
 services.AddNodeJS();
 services.Configure<OutOfProcessNodeJSServiceOptions>(
-    options => options.TimeoutMS = 300);
+    options => options.ConnectionTimeoutMS = 300);
 
 services.AddJsEngineSwitcher(options =>
     options.DefaultEngineName = NodeJsEngine.EngineName
@@ -157,4 +157,4 @@ Since this module is not based on JS engine, but on runtime, then it does not fu
 1. There is no full support of `null`.
 1. Non-generic versions of the `Evaluate`, `CallFunction` and `GetVariableValue` methods are not supported.
 1. `EmbedHostObject` and `EmbedHostType` methods, that responsible for interop, is also not supported.
-1. In the [multi-process mode of Jering.Javascript.NodeJS](https://github.com/JeringTech/Javascript.NodeJS#concurrency) library can not to store a state of JS engine.
+1. In the [multi-process mode of Jering.Javascript.NodeJS](https://github.com/JeringTech/Javascript.NodeJS#enabling-multi-process-concurrency) library can not to store a state of JS engine.

@@ -95,6 +95,12 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Jint.
             <td>Maximum size for JavaScript array.</td>
         </tr>
         <tr valign="top">
+            <td><code>MaxJsonParseDepth</code></td>
+            <td><code title="System.Int32">Int32</code></td>
+            <td><code>64</code></td>
+            <td>Maximum depth allowed when parsing JSON data using the <code>JSON.parse</code> static method.</td>
+        </tr>
+        <tr valign="top">
             <td><code>MaxRecursionDepth</code></td>
             <td><code title="System.Int32">Int32</code></td>
             <td><code>-1</code></td>
