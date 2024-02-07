@@ -77,7 +77,7 @@ Next, consider examples of the JavaScript Engine Switcher configuration in ASP.N
 
 ### ASP.NET 4.X
 
-Configuring of the JavaScript Engine Switcher in many ways resembles configuration of the [Microsoft ASP.NET Web Optimization Framework](http://aspnetoptimization.codeplex.com/).
+Configuring of the JavaScript Engine Switcher in many ways resembles configuration of the [Microsoft ASP.NET Web Optimization Framework](https://learn.microsoft.com/en-us/previous-versions/aspnet/jj653878(v=vs.110)).
 
 In ASP.NET MVC and Web Forms applications configuring of the JavaScript Engine Switcher maked in `App_Start/JsEngineSwitcherConfig.cs` file:
 
@@ -220,8 +220,10 @@ namespace JavaScriptEngineSwitcher.Sample.AspNetCore.Mvc
             …
             // Add JavaScriptEngineSwitcher services to the services container.
             services.AddJsEngineSwitcher(options =>
-                options.DefaultEngineName = ChakraCoreJsEngine.EngineName
-            )
+            {
+                options.AllowCurrentProperty = false;
+                options.DefaultEngineName = ChakraCoreJsEngine.EngineName;
+            })
                 .AddChakraCore()
                 .AddJint()
                 .AddJurassic()
@@ -245,4 +247,6 @@ namespace JavaScriptEngineSwitcher.Sample.AspNetCore.Mvc
 
 <sup>* - This example is valid only for ASP.NET Core applications that supports .NET Framework 4.6.1, .NET Core App 3.1 and .NET 5.0.</sup>
 
-First of all, you need to install the [JavaScriptEngineSwitcher.Extensions.MsDependencyInjection](http://nuget.org/packages/JavaScriptEngineSwitcher.Extensions.MsDependencyInjection/) package, that contains definition of the <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> extension method. <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> method adds an instance of a class that implements the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher">IJsEngineSwitcher</code> interface to the services container in the form of singleton and returns value of the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher.EngineFactories">EngineFactories</code> property. It should also be noted, that for configuration the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher">IJsEngineSwitcher</code> interface implementation and individual JS engines do not use the [Microsoft.Extensions.Options](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.options) (it behavior is just simulated).
+First of all, you need to install the [JavaScriptEngineSwitcher.Extensions.MsDependencyInjection](http://nuget.org/packages/JavaScriptEngineSwitcher.Extensions.MsDependencyInjection/) package, that contains definition of the <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> extension method. <code title="Microsoft.Extensions.DependencyInjection.AddJsEngineSwitcher">AddJsEngineSwitcher</code> method adds an instance of a class that implements the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher">IJsEngineSwitcher</code> interface to the services container in the form of singleton and returns value of the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher.EngineFactories">EngineFactories</code> property.
+It should also be noted, that for configuration the <code title="JavaScriptEngineSwitcher.Core.IJsEngineSwitcher">IJsEngineSwitcher</code> interface implementation and individual JS engines do not use the [Microsoft.Extensions.Options](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.options) (it behavior is just simulated).
+`AllowCurrentProperty` configuration property allows to deny access to the `JsEngineSwitcher.Current` property in order to ensure that the web application will receive a instance of the JS engine switcher only through a built-in service container (required in some testing scenarios using a `WebApplicationFactory`).
