@@ -171,8 +171,24 @@ Since version 3.2.0 no longer supports a .NET Framework 4.0 Client and .NET Stan
 
 Since version 3.5.0 no longer supports a .NET Framework 4.5.
 
+Since version 3.11.0 `AllowDebuggerStatement` configuration property has been replaced by the `DebuggerStatementHandlingMode` property (default `Ignore`).
+
+Since version 3.19.0 no longer supports a .NET Framework 4.6.1.
+
 ### ChakraCore
 
 ChakraCore for Windows now requires the [Microsoft Visual C++ Redistributable for Visual Studio 2017](https://visualstudio.microsoft.com/vs/older-downloads/#microsoft-visual-c-redistributable-for-visual-studio-2017).
 
 Since version 3.1.7 the MSVC runtime was embedded into the ChakraCore native assemblies for Windows and you do not need to install the Microsoft Visual C++ Redistributable for Visual Studio 2017.
+
+Since version 3.16.0 no longer supports a .NET Core App 2.1.
+
+### Jurassic
+
+Since version 3.13.0 debugging is no longer supported.
+
+### NiL
+
+Since version 3.14.0 no longer supports a .NET Framework 4.0 Client and .NET Framework 4.5.
+
+Since version 3.20.0 no longer supports a .NET Standard.
