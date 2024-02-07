@@ -151,17 +151,13 @@ if (engine.SupportsScriptInterruption)
 
 After calling of the `Interrupt` method, execution of scripts ends with an error, therefore you should catch the <code title="JavaScriptEngineSwitcher.Core.JsInterruptedException">JsInterruptedException</code> exception.
 
-### V8
+### ChakraCore
 
-Microsoft ClearScript.V8 and JavaScriptEngineSwitcher.V8 now requires .NET Framework 4.5+ and the [Microsoft Visual C++ Redistributable for Visual Studio 2017](https://visualstudio.microsoft.com/vs/older-downloads/#microsoft-visual-c-redistributable-for-visual-studio-2017).
+ChakraCore for Windows now requires the [Microsoft Visual C++ Redistributable for Visual Studio 2017](https://visualstudio.microsoft.com/vs/older-downloads/#microsoft-visual-c-redistributable-for-visual-studio-2017).
 
-`MaxExecutableSize` configuration property became obsolete.
+Since version 3.1.7 the MSVC runtime was embedded into the ChakraCore native assemblies for Windows and you do not need to install the Microsoft Visual C++ Redistributable for Visual Studio 2017.
 
-Since version 3.3.0 the Microsoft ClearScript.V8 requires the [Microsoft Visual C++ Redistributable for Visual Studio 2019](https://visualstudio.microsoft.com/downloads/#microsoft-visual-c-redistributable-for-visual-studio-2019).
-
-Since version 3.8.0 the MSVC runtime was embedded into the ClearScript.V8 native assemblies for Windows and you do not need to install the Microsoft Visual C++ Redistributable for Visual Studio 2019.
-
-Since version 3.9.0 own versions of the ClearScript's assemblies are no longer build, because the [official NuGet package](https://www.nuget.org/packages/Microsoft.ClearScript.V8) is now used. Therefore, you should also replace in your projects the `JavaScriptEngineSwitcher.V8.Native.*` packages by the `Microsoft.ClearScript.V8.Native.*` packages.
+Since version 3.16.0 no longer supports a .NET Core App 2.1.
 
 ### Jint
 
@@ -175,14 +171,6 @@ Since version 3.11.0 `AllowDebuggerStatement` configuration property has been re
 
 Since version 3.19.0 no longer supports a .NET Framework 4.6.1.
 
-### ChakraCore
-
-ChakraCore for Windows now requires the [Microsoft Visual C++ Redistributable for Visual Studio 2017](https://visualstudio.microsoft.com/vs/older-downloads/#microsoft-visual-c-redistributable-for-visual-studio-2017).
-
-Since version 3.1.7 the MSVC runtime was embedded into the ChakraCore native assemblies for Windows and you do not need to install the Microsoft Visual C++ Redistributable for Visual Studio 2017.
-
-Since version 3.16.0 no longer supports a .NET Core App 2.1.
-
 ### Jurassic
 
 Since version 3.13.0 debugging is no longer supported.
@@ -192,3 +180,15 @@ Since version 3.13.0 debugging is no longer supported.
 Since version 3.14.0 no longer supports a .NET Framework 4.0 Client and .NET Framework 4.5.
 
 Since version 3.20.0 no longer supports a .NET Standard.
+
+### V8
+
+Microsoft ClearScript.V8 and JavaScriptEngineSwitcher.V8 now requires .NET Framework 4.5+ and the [Microsoft Visual C++ Redistributable for Visual Studio 2017](https://visualstudio.microsoft.com/vs/older-downloads/#microsoft-visual-c-redistributable-for-visual-studio-2017).
+
+`MaxExecutableSize` configuration property became obsolete.
+
+Since version 3.3.0 the Microsoft ClearScript.V8 requires the [Microsoft Visual C++ Redistributable for Visual Studio 2019](https://visualstudio.microsoft.com/downloads/#microsoft-visual-c-redistributable-for-visual-studio-2019).
+
+Since version 3.8.0 the MSVC runtime was embedded into the ClearScript.V8 native assemblies for Windows and you do not need to install the Microsoft Visual C++ Redistributable for Visual Studio 2019.
+
+Since version 3.9.0 own versions of the ClearScript's assemblies are no longer build, because the [official NuGet package](https://www.nuget.org/packages/Microsoft.ClearScript.V8) is now used. Therefore, you should also replace in your projects the `JavaScriptEngineSwitcher.V8.Native.*` packages by the `Microsoft.ClearScript.V8.Native.*` packages.
