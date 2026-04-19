@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains a `JintJsEngine` adapter (wrapper for the [Jint](http://github.com/sebastienros/jint) version 4.6.3).
+[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains a `JintJsEngine` adapter (wrapper for the [Jint](http://github.com/sebastienros/jint) version 4.8.0).
 
 ## Engine settings
 
@@ -46,10 +46,28 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Jint.
             </td>
         </tr>
         <tr valign="top">
+            <td><code>CompileRegex</code></td>
+            <td><code title="System.Nullable&lt;System.Boolean&gt;">Nullable&lt;Boolean&gt;</code></td>
+            <td><code>false</code></td>
+            <td>Value that determines whether to create compiled instances of regular expressions during script pre-compilation:
+            <ul>
+                <li><code>true</code> - regular expression are compiled by using the <code title="System.Text.RegularExpressions.RegexOptions.Compiled">RegexOptions.Compiled</code> option</li>
+                <li><code>false</code> - interpreted .NET regular expression instances are created</li>
+                <li><code>null</code> - inherits from the base options of original JS engine</li>
+            </ul>
+            </td>
+        </tr>
+        <tr valign="top">
             <td><code>DebuggerBreakCallback</code></td>
             <td><code title="Jint.Runtime.Debugger.DebugHandler.DebugEventHandler">DebugEventHandler</code> delegate</td>
             <td><code>null</code></td>
             <td>Debugger break callback.</td>
+        </tr>
+        <tr valign="top">
+            <td><code>DebuggerExceptionThrownCallback</code></td>
+            <td><code title="Jint.Runtime.Debugger.DebugHandler.ExceptionThrownEventHandler">ExceptionThrownEventHandler</code> delegate</td>
+            <td><code>null</code></td>
+            <td>Debugger exception thrown callback.</td>
         </tr>
         <tr valign="top">
             <td><code>DebuggerStatementHandlingMode</code></td>
