@@ -1,4 +1,4 @@
-[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains a `JintJsEngine` adapter (wrapper for the [Jint](http://github.com/sebastienros/jint) version 4.10.0).
+[JavaScriptEngineSwitcher.Jint](http://nuget.org/packages/JavaScriptEngineSwitcher.Jint) contains a `JintJsEngine` adapter (wrapper for the [Jint](http://github.com/sebastienros/jint) version 4.11.0).
 
 ## Engine settings
 
@@ -148,6 +148,16 @@ Consider in detail properties of the <code title="JavaScriptEngineSwitcher.Jint.
             <td>
                 <p>Timeout interval for regular expressions.</p>
                 <p>If the value of this property is null, then the value of regular expression timeout interval are taken from the <code>TimeoutInterval</code> property.</p>
+            </td>
+        </tr>
+        <tr valign="top">
+            <td><code>RetainFunctionSourceText</code></td>
+            <td><code title="System.Boolean">Boolean</code></td>
+            <td><code>true</code></td>
+            <td>
+                <p>Flag for whether to retain the full source text of parsed functions.</p>
+                <p>When this property is set to <code>true</code>, <code>Function.prototype.toString()</code> returns the original source;
+                otherwise, <code>toString()</code> returns a <code>function name() { [native code] }</code> placeholder and the script source is not kept in memory.</p>
             </td>
         </tr>
         <tr valign="top">
